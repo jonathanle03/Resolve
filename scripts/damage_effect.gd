@@ -9,7 +9,7 @@ func _init(amount: float) -> void:
 	self.amount = amount
 
 
-func apply(source: Combatant, target: Combatant) -> Result:
+func apply(source: Combatant, target: Combatant) -> Array[Result]:
 	var res := Result.new()
 	
 	var damage_dealt := target.take_damage(amount)
@@ -20,4 +20,4 @@ func apply(source: Combatant, target: Combatant) -> Result:
 	res.amount = damage_dealt
 	res.health_after = target.current_health
 	
-	return res
+	return [res]
