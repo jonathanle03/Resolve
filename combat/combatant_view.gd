@@ -15,6 +15,7 @@ signal target_node_chosen(target: CombatantView)
 
 
 var initializing := true
+var flash_tween: Tween
 
 var max_health: float:
 	set(amount):
@@ -102,7 +103,7 @@ func attacked_animation() -> void:
 	tween.tween_property(_animated_sprite_2d, "position:x", -8.0, 0.04).as_relative()
 	tween.tween_property(_animated_sprite_2d, "position:x", 16.0, 0.08).as_relative()
 	tween.tween_property(_animated_sprite_2d, "position:x", -8.0, 0.04).as_relative()
-	
+	_flash_color(Color("ffffff"))
 	await tween.finished
 
 
@@ -110,6 +111,14 @@ func death_animation() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0, 0.6)
 	await tween.finished
+
+
+func healed_animation() -> void:
+	await _flash_color(Color("12e624"))
+
+
+func applied_status_animation(color: Color) -> void:
+	await _flash_color(color)
 
 
 func create_floating_text(text: String, color: Color, motion: BattleView.Motion) -> void:
@@ -159,6 +168,31 @@ func _set_health_label() -> void:
 
 func _set_mana_label() -> void:
 	_mana_label.text = "%.1f / %.1f" % [current_mana, max_mana]
+
+
+func _flash_color(color: Color) -> void:
+	if not _animated_sprite_2d.material or not _animated_sprite_2d.material is ShaderMaterial:
+		return
+	
+	if flash_tween and flash_tween.is_valid():
+		flash_tween.kill()
+	
+	flash_tween = create_tween()
+	_animated_sprite_2d.set_instance_shader_parameter("flash_color", color)
+	var max_intensity := 0.8
+	
+	flash_tween.tween_method(
+		func(x):
+			_animated_sprite_2d.set_instance_shader_parameter("intensity", x)
+	, 0.0, max_intensity, 0.15
+	)
+	flash_tween.tween_method(
+		func(x):
+			_animated_sprite_2d.set_instance_shader_parameter("intensity", x)
+	, max_intensity, 0.0, 0.15
+	)
+	
+	await flash_tween.finished
 
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shade_idx: int) -> void:
