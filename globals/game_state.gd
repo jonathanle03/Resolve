@@ -11,13 +11,13 @@ func start_new_game() -> void:
 	encounter = null
 	returning_from_battle = false
 	initialize_party()
-	get_tree().change_scene_to_file("uid://br1ry85r6s0ql")
+	TransitionLayer.load_next_scene_from_file("uid://br1ry85r6s0ql")
 
 
 func start_battle(prev_position: Vector2, new_encounter: Encounter) -> void:
 	overworld_position = prev_position
 	encounter = new_encounter
-	get_tree().change_scene_to_file("uid://dsh8y6ogu1sfl")
+	TransitionLayer.load_next_scene_from_file("uid://dsh8y6ogu1sfl")
 
 
 func initialize_party() -> void:

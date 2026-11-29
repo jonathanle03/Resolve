@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if DialogueBox.is_active:
+	if DialogueBox.is_active or TransitionLayer.is_active:
 		_animated_sprite_2d.play("idle")
 		return
 	
@@ -33,7 +33,7 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if DialogueBox.is_active:
+	if DialogueBox.is_active or TransitionLayer.is_active:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return

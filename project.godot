@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameState="*uid://bgdrgokpsm80q"
 DialogueBox="*uid://n45ylqy0og1n"
+TransitionLayer="*uid://frov2xlkjjih"
 
 [display]
 
