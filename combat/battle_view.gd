@@ -79,6 +79,7 @@ func present(results: Array[Result]) -> void:
 				await combatant_node_map[target].create_floating_text("%.1f" % result.amount, Color.RED, Motion.UP)
 				
 			Result.ResultKind.HEAL:
+				combatant_node_map[target].healed_animation()
 				combatant_node_map[target].set_health(result.health_after)
 				await combatant_node_map[target].create_floating_text("%.1f" % result.amount, Color.GREEN, Motion.UP)
 				
@@ -100,6 +101,7 @@ func present(results: Array[Result]) -> void:
 					color = Color.GRAY
 					motion = Motion.ARC
 				
+				combatant_node_map[target].applied_status_animation(color)
 				await combatant_node_map[target].create_floating_text(text, color, motion)
 			
 			Result.ResultKind.DEATH:
