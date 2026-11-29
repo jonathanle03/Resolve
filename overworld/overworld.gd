@@ -11,9 +11,10 @@ func _ready() -> void:
 	
 	if GameState.encounter:
 		if not GameState.encounter.victory_dialogue.is_empty():
+			await TransitionLayer.finished
 			await DialogueBox.show_dialogue(GameState.encounter.victory_dialogue)
 		
 		var next_scene := GameState.encounter.next_scene
 		GameState.encounter = null
 		if next_scene:
-			get_tree().change_scene_to_packed(next_scene)
+			TransitionLayer.load_next_scene_from_packed(next_scene)

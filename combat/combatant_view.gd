@@ -50,6 +50,8 @@ var current_mana: float:
 
 
 func _ready() -> void:
+	assert(_animated_sprite_2d.material, "Combatant shader missing")
+	assert(_animated_sprite_2d.material is ShaderMaterial, "Combatant shader missing")
 	disable_click()
 	_area_2d.input_event.connect(_on_area_2d_input_event)
 
@@ -171,9 +173,6 @@ func _set_mana_label() -> void:
 
 
 func _flash_color(color: Color) -> void:
-	if not _animated_sprite_2d.material or not _animated_sprite_2d.material is ShaderMaterial:
-		return
-	
 	if flash_tween and flash_tween.is_valid():
 		flash_tween.kill()
 	

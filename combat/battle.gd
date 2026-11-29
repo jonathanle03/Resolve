@@ -34,7 +34,7 @@ func advance() -> void:
 	while (true):
 		match state:
 			BattleStates.START:
-				_battle_start()
+				await _battle_start()
 				state = BattleStates.RESOLVE_TURN_START
 			
 			BattleStates.RESOLVE_TURN_START:
@@ -91,7 +91,7 @@ func advance() -> void:
 				pass
 			
 			BattleStates.DEFEAT:
-				get_tree().change_scene_to_file("uid://chn2oyk85qt5m")
+				TransitionLayer.load_next_scene_from_file("uid://chn2oyk85qt5m")
 				break
 		
 		if state in BLOCKING_STATES:
@@ -120,6 +120,8 @@ func _battle_start() -> void:
 	_battle_view.target_chosen.connect(_on_target_chosen)
 	_battle_view.cancel.connect(_on_cancel)
 	_battle_view.continue_to_overworld.connect(_on_continue_to_overworld)
+	
+	await TransitionLayer.finished
 
 
 func _create_actions(skill: Skill, source: Combatant, targets: Array[Combatant]) -> Array[Action]:
@@ -239,8 +241,9 @@ func _on_cancel() -> void:
 
 
 func _on_continue_to_overworld() -> void:
+	_battle_view.hide_victory_screen()
 	for party_member in GameState.party_members:
 		party_member.current_health = party_member_map[party_member].current_health
 		party_member.current_mana = party_member_map[party_member].current_mana
 	GameState.returning_from_battle = true
-	get_tree().change_scene_to_file("uid://br1ry85r6s0ql")
+	TransitionLayer.load_next_scene_from_file("uid://br1ry85r6s0ql")

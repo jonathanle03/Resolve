@@ -46,6 +46,7 @@ horizontal_alignment = 1
 
 [node name="ButtonsContainer" type="VBoxContainer" parent="ColorRect/VBoxContainer" unique_id=957015006]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="RetryBattleButton" type="Button" parent="ColorRect/VBoxContainer/ButtonsContainer" unique_id=952140355]
 unique_name_in_owner = true
