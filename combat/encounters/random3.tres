@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Encounter" format=3 uid="uid://bqr23x2bmtg0f"]
+
+[ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="1_m8t5r"]
+[ext_resource type="Resource" uid="uid://c0pd0n7fc455i" path="res://combat/combatants/red_axeman.tres" id="2_m8t5r"]
+[ext_resource type="Script" uid="uid://yeuexryo10li" path="res://combat/model/encounter.gd" id="3_181m3"]
+
+[resource]
+script = ExtResource("3_181m3")
+enemies = Array[ExtResource("1_m8t5r")]([ExtResource("2_m8t5r"), ExtResource("2_m8t5r")])
+metadata/_custom_type_script = "uid://yeuexryo10li"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://frov2xlkjjih"]
 
 [ext_resource type="Script" uid="uid://dtsryum3yojsw" path="res://globals/transition_layer.gd" id="1_apn7p"]
-[ext_resource type="Shader" uid="uid://nvruh7mm0apc" path="res://assets/transition.gdshader" id="2_k7kq4"]
+[ext_resource type="Shader" uid="uid://nvruh7mm0apc" path="res://assets/ui/transition.gdshader" id="2_k7kq4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nl4kv"]
 shader = ExtResource("2_k7kq4")

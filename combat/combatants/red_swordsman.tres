@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="CombatantDef" format=3 uid="uid://du8a7ig01d1l5"]
+
+[ext_resource type="Resource" uid="uid://ibnd6guue0lq" path="res://combat/skills/basic_attack.tres" id="1_4lpd3"]
+[ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="2_i30pu"]
+[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="3_qyjyt"]
+[ext_resource type="Resource" uid="uid://buwgtht7mud10" path="res://combat/skills/focus.tres" id="4_qyjyt"]
+[ext_resource type="Texture2D" uid="uid://bi0kb0rthxohe" path="res://assets/characters/red_warrior/Red_Warrior_Attack1.png" id="5_1pvuy"]
+[ext_resource type="Resource" uid="uid://c1av2su34408v" path="res://combat/skills/bellow.tres" id="5_r6cok"]
+[ext_resource type="Resource" uid="uid://bn54ulo5xw4bk" path="res://combat/skills/double_edge.tres" id="6_1pvuy"]
+[ext_resource type="Texture2D" uid="uid://c6pji74h2wr6g" path="res://assets/characters/red_warrior/Red_Warrior_Idle.png" id="6_5kg3m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lpd3"]
+atlas = ExtResource("5_1pvuy")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i30pu"]
+atlas = ExtResource("5_1pvuy")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyjyt"]
+atlas = ExtResource("5_1pvuy")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6cok"]
+atlas = ExtResource("5_1pvuy")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pvuy"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kg3m"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l208y"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkkq1"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bww64"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5sf0k"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0smcc"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(1152, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kko53"]
+atlas = ExtResource("6_5kg3m")
+region = Rect2(1344, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4lpd3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lpd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i30pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyjyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6cok")
+}],
+"loop": 0,
+"name": &"attacking",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pvuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kg3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l208y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkkq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bww64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5sf0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0smcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kko53")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[resource]
+script = ExtResource("2_i30pu")
+name = "Red Swordsman"
+max_health = 100.0
+max_mana = 20.0
+attack = 6.0
+basic_attack = ExtResource("1_4lpd3")
+skills = Array[ExtResource("3_qyjyt")]([ExtResource("4_qyjyt"), ExtResource("5_r6cok"), ExtResource("6_1pvuy")])
+sprites = SubResource("SpriteFrames_4lpd3")
+metadata/_custom_type_script = "uid://b7rj3ty5ylpu2"

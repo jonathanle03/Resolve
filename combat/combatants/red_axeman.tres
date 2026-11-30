@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="CombatantDef" format=3 uid="uid://c0pd0n7fc455i"]
+
+[ext_resource type="Resource" uid="uid://ibnd6guue0lq" path="res://combat/skills/basic_attack.tres" id="1_dcyns"]
+[ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="2_3sd20"]
+[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="3_1x32o"]
+[ext_resource type="Resource" uid="uid://c8cvda6clpogp" path="res://combat/skills/hack.tres" id="4_3sd20"]
+[ext_resource type="Resource" uid="uid://ckaxnu7sig8kr" path="res://combat/skills/first_aid.tres" id="5_1x32o"]
+[ext_resource type="Texture2D" uid="uid://bumen21342l5i" path="res://assets/characters/red_axe_pawn/Red_Pawn_Interact Axe.png" id="5_dcyns"]
+[ext_resource type="Texture2D" uid="uid://bqm5owb77uoox" path="res://assets/characters/red_axe_pawn/Red_Pawn_Idle Axe.png" id="6_3sd20"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x32o"]
+atlas = ExtResource("5_dcyns")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0jfv"]
+atlas = ExtResource("5_dcyns")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghugr"]
+atlas = ExtResource("5_dcyns")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idxw8"]
+atlas = ExtResource("5_dcyns")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vngpf"]
+atlas = ExtResource("5_dcyns")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpfdu"]
+atlas = ExtResource("5_dcyns")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmjne"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w644q"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5xil"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ex2ca"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1wl4"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s53iy"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlt5s"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(1152, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3ljh"]
+atlas = ExtResource("6_3sd20")
+region = Rect2(1344, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcyns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1x32o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0jfv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghugr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idxw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vngpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpfdu")
+}],
+"loop": 0,
+"name": &"attacking",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmjne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w644q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5xil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ex2ca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1wl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s53iy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlt5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3ljh")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[resource]
+script = ExtResource("2_3sd20")
+name = "Red Axeman"
+max_health = 50.0
+max_mana = 15.0
+attack = 4.0
+basic_attack = ExtResource("1_dcyns")
+skills = Array[ExtResource("3_1x32o")]([ExtResource("4_3sd20"), ExtResource("5_1x32o")])
+sprites = SubResource("SpriteFrames_dcyns")
+metadata/_custom_type_script = "uid://b7rj3ty5ylpu2"

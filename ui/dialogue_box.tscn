@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bnikbp4372x1f" path="res://ui/dialogue_box.gd" id="1_rc1id"]
 [ext_resource type="Texture2D" uid="uid://ctg5akheya6ky" path="res://assets/ui/Banner_Nine_Patch.png" id="2_rcpb6"]
-[ext_resource type="FontFile" uid="uid://ccawiofktqjpy" path="res://assets/m5x7.ttf" id="3_rcpb6"]
-[ext_resource type="AudioStream" uid="uid://bnc3uhx5m3vva" path="res://assets/blipSelect.wav" id="4_iei5c"]
+[ext_resource type="FontFile" uid="uid://ccawiofktqjpy" path="res://assets/ui/m5x7.ttf" id="3_rcpb6"]
+[ext_resource type="AudioStream" uid="uid://bnc3uhx5m3vva" path="res://assets/sfx/blipSelect.wav" id="4_iei5c"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_18jcc"]
 random_pitch = 1.122462
