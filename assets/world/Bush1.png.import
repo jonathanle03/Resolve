@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2lfykq60dpsv"
-path="res://.godot/imported/Red_Warrior_Run.png-0cc73264d368309e9fa733b9ec15c2df.ctex"
+uid="uid://b586ceueoo8l8"
+path="res://.godot/imported/Bush1.png-228a97a6de7044e87743239deee8516c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Red_Warrior_Run.png"
-dest_files=["res://.godot/imported/Red_Warrior_Run.png-0cc73264d368309e9fa733b9ec15c2df.ctex"]
+source_file="res://assets/world/Bush1.png"
+dest_files=["res://.godot/imported/Bush1.png-228a97a6de7044e87743239deee8516c.ctex"]
 
 [params]
 

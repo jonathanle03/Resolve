@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daftd64tw1652"
-path="res://.godot/imported/Blue_Warrior_Run.png-7b8ba711431c813c6839ebe4b3d3c59d.ctex"
+uid="uid://dwtrb6gd1xebx"
+path="res://.godot/imported/Tilemap_color2.png-7e7d2ff23742fb646a3e725dfd2c8dc2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Blue_Warrior_Run.png"
-dest_files=["res://.godot/imported/Blue_Warrior_Run.png-7b8ba711431c813c6839ebe4b3d3c59d.ctex"]
+source_file="res://assets/world/Tilemap_color2.png"
+dest_files=["res://.godot/imported/Tilemap_color2.png-7e7d2ff23742fb646a3e725dfd2c8dc2.ctex"]
 
 [params]
 

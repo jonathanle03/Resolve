@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b586ceueoo8l8"
-path="res://.godot/imported/Bush1.png-5d3bf4515b3f83c9dbad631aef6ed42f.ctex"
+uid="uid://ddsgors4theke"
+path="res://.godot/imported/House1.png-367c14885e32e5c7ed1b405042bd5f9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Bush1.png"
-dest_files=["res://.godot/imported/Bush1.png-5d3bf4515b3f83c9dbad631aef6ed42f.ctex"]
+source_file="res://assets/world/House1.png"
+dest_files=["res://.godot/imported/House1.png-367c14885e32e5c7ed1b405042bd5f9d.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6pji74h2wr6g"
-path="res://.godot/imported/Red_Warrior_Idle.png-2b7ac403c2a789e784332872560e3bd5.ctex"
+uid="uid://7xpqdlo072eb"
+path="res://.godot/imported/Red_Warrior_Attack2.png-9d3697f3dbb7a6ded5fe8d9b5f40c488.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Red_Warrior_Idle.png"
-dest_files=["res://.godot/imported/Red_Warrior_Idle.png-2b7ac403c2a789e784332872560e3bd5.ctex"]
+source_file="res://assets/characters/Red_Warrior_Attack2.png"
+dest_files=["res://.godot/imported/Red_Warrior_Attack2.png-9d3697f3dbb7a6ded5fe8d9b5f40c488.ctex"]
 
 [params]
 

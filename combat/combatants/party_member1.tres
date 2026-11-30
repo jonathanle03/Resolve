@@ -7,8 +7,8 @@
 [ext_resource type="Resource" uid="uid://ckaxnu7sig8kr" path="res://combat/skills/self_heal.tres" id="5_1e82u"]
 [ext_resource type="Resource" uid="uid://buwgtht7mud10" path="res://combat/skills/buff_attack.tres" id="6_4qylf"]
 [ext_resource type="Resource" uid="uid://c1av2su34408v" path="res://combat/skills/debuff_attack.tres" id="7_vdr6p"]
-[ext_resource type="Texture2D" uid="uid://drx8rqa3rg3yx" path="res://assets/Blue_Warrior_Attack1.png" id="8_rjig5"]
-[ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/Blue_Warrior_Idle.png" id="9_p6xes"]
+[ext_resource type="Texture2D" uid="uid://drx8rqa3rg3yx" path="res://assets/characters/Blue_Warrior_Attack1.png" id="8_rjig5"]
+[ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/characters/Blue_Warrior_Idle.png" id="9_p6xes"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yj15b"]
 atlas = ExtResource("8_rjig5")

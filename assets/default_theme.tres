@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://c3ax2ll31krft"]
 
-[ext_resource type="Texture2D" uid="uid://cchlig6ukxht5" path="res://assets/button_regular_nine_patch.png" id="1_6fscb"]
-[ext_resource type="Texture2D" uid="uid://bxx24utjcfhht" path="res://assets/button_pressed_nine_patch.png" id="2_4qft3"]
+[ext_resource type="Texture2D" uid="uid://cchlig6ukxht5" path="res://assets/ui/button_regular_nine_patch.png" id="1_6fscb"]
+[ext_resource type="Texture2D" uid="uid://bxx24utjcfhht" path="res://assets/ui/button_pressed_nine_patch.png" id="2_4qft3"]
 [ext_resource type="FontFile" uid="uid://ccawiofktqjpy" path="res://assets/m5x7.ttf" id="3_ckgxr"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7o3e2"]

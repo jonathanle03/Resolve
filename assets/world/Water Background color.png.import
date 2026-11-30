@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cay4x238ygapt"
-path="res://.godot/imported/Tree1.png-d3b3a70a2b58f26bcd924349b41eb867.ctex"
+uid="uid://cout2y252mlks"
+path="res://.godot/imported/Water Background color.png-6359e081a22dc265a4da90614eede333.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Tree1.png"
-dest_files=["res://.godot/imported/Tree1.png-d3b3a70a2b58f26bcd924349b41eb867.ctex"]
+source_file="res://assets/world/Water Background color.png"
+dest_files=["res://.godot/imported/Water Background color.png-6359e081a22dc265a4da90614eede333.ctex"]
 
 [params]
 

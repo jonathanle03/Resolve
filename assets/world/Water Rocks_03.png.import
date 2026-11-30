@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cchlig6ukxht5"
-path="res://.godot/imported/button_regular_nine_patch.png-9728f49f264977003c9b5d8142f48de8.ctex"
+uid="uid://dghh6argnhqkc"
+path="res://.godot/imported/Water Rocks_03.png-eeadc670d4c1df7b93aa2625dfd2b04b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/button_regular_nine_patch.png"
-dest_files=["res://.godot/imported/button_regular_nine_patch.png-9728f49f264977003c9b5d8142f48de8.ctex"]
+source_file="res://assets/world/Water Rocks_03.png"
+dest_files=["res://.godot/imported/Water Rocks_03.png-eeadc670d4c1df7b93aa2625dfd2b04b.ctex"]
 
 [params]
 

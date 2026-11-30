@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctg5akheya6ky"
-path="res://.godot/imported/Banner_Nine_Patch.png-455420ed09295253ef0ad43cd431b5b9.ctex"
+uid="uid://c6pji74h2wr6g"
+path="res://.godot/imported/Red_Warrior_Idle.png-23963f9917c819cb76d0932362f50bc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Banner_Nine_Patch.png"
-dest_files=["res://.godot/imported/Banner_Nine_Patch.png-455420ed09295253ef0ad43cd431b5b9.ctex"]
+source_file="res://assets/characters/Red_Warrior_Idle.png"
+dest_files=["res://.godot/imported/Red_Warrior_Idle.png-23963f9917c819cb76d0932362f50bc0.ctex"]
 
 [params]
 
