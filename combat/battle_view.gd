@@ -9,6 +9,7 @@ signal continue_to_overworld
 
 
 enum Motion { UP, DOWN, ARC }
+enum Menu { NONE, MAIN, SKILLS, TARGETING }
 
 
 @onready var _v_box_container: VBoxContainer = %VBoxContainer
@@ -31,12 +32,35 @@ const BATTLE_BUTTON := preload("uid://lmeawgpaf568")
 var combatant_node_map: Dictionary[Combatant, CombatantView] = {}
 var ally_markers: Array[Marker2D]
 var enemy_markers: Array[Marker2D]
+var targets: Array[Combatant]
+var current_target_idx := 0
+var menu_state := Menu.NONE
+var menu_combatant: Combatant
 
 
 func _ready() -> void:
 	ally_markers = [_ally_1_marker, _ally_2_marker, _ally_3_marker]
 	enemy_markers = [_enemy_1_marker, _enemy_2_marker, _enemy_3_marker]
 	_continue_button.pressed.connect(continue_to_overworld.emit)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if menu_state == Menu.TARGETING:
+		if event.is_action_pressed("ui_up") and not event.is_echo():
+			target_up()
+		if event.is_action_pressed("ui_down") and not event.is_echo():
+			target_down()
+		if event.is_action_pressed("ui_accept") and not event.is_echo():
+			choose_target()
+	
+	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		match menu_state:
+			Menu.SKILLS:
+				cancel_skill()
+			Menu.TARGETING:
+				cancel_targeting()
+			_:
+				pass
 
 
 func setup(allies: Array[Combatant], enemies: Array[Combatant]) -> void:
@@ -61,6 +85,18 @@ func create_team_nodes(team: Array[Combatant], markers: Array[Marker2D], mirrore
 		combatant_node.target_node_chosen.connect(
 			func(_target_node: CombatantView) -> void:
 				target_chosen.emit(combatant)
+		)
+		combatant_node.target_node_hovered.connect(
+			func(_target_node: CombatantView) -> void:
+				if menu_state != Menu.TARGETING:
+					return
+				
+				var found_idx := targets.find(combatant)
+				if found_idx < 0:
+					return
+				
+				current_target_idx = found_idx
+				select_current_target()
 		)
 
 
@@ -115,8 +151,11 @@ func present(results: Array[Result]) -> void:
 
 
 func show_battle_menu(combatant: Combatant) -> void:
+	menu_state = Menu.MAIN
+	
 	var attack_button: BattleButton = BATTLE_BUTTON.instantiate()
 	_v_box_container.add_child(attack_button)
+	attack_button.focus_button()
 	
 	attack_button.set_labels("Attack", "")
 	attack_button.set_binding(skill_chosen.emit.bind(combatant.basic_attack))
@@ -135,7 +174,11 @@ func show_battle_menu(combatant: Combatant) -> void:
 
 
 func show_skill_menu(combatant: Combatant) -> void:
+	menu_combatant = combatant
+	menu_state = Menu.SKILLS
+	
 	var skills := combatant.skills
+	var first_button: BattleButton = null
 	
 	for skill in skills:
 		var skill_button: BattleButton = BATTLE_BUTTON.instantiate()
@@ -146,21 +189,25 @@ func show_skill_menu(combatant: Combatant) -> void:
 		
 		if combatant.current_mana < skill.mana_cost:
 			skill_button.disable_button()
+		
+		if not first_button and not skill_button.is_disabled():
+			first_button = skill_button
 	
 	var back_button: BattleButton = BATTLE_BUTTON.instantiate()
 	_v_box_container.add_child(back_button)
 	
 	back_button.set_labels("Back", "")
-	back_button.set_binding(
-		func():
-			hide_battle_menu()
-			show_battle_menu(combatant)
-	)
+	back_button.set_binding(cancel_skill)
+	
+	if not first_button:
+		first_button = back_button
+	first_button.focus_button()
 	
 	_v_box_container.visible = true
 
 
 func hide_battle_menu() -> void:
+	menu_state = Menu.NONE
 	for button in _v_box_container.get_children():
 		_v_box_container.remove_child(button)
 		button.queue_free()
@@ -168,6 +215,13 @@ func hide_battle_menu() -> void:
 
 
 func show_targeting_menu(skill: Skill, source: Combatant, valid_targets: Array[Combatant]) -> void:
+	menu_state = Menu.TARGETING
+	
+	targets = valid_targets
+	if targets.size() > 0:
+		current_target_idx = 0
+		select_current_target()
+	
 	for target in valid_targets:
 		combatant_node_map[target].enable_click()
 	
@@ -175,24 +229,56 @@ func show_targeting_menu(skill: Skill, source: Combatant, valid_targets: Array[C
 	_v_box_container.add_child(back_button)
 	
 	back_button.set_labels("Back", "")
-	back_button.set_binding(
-		func():
-			hide_targeting_menu()
-			cancel.emit()
-	)
+	back_button.set_binding(cancel_targeting)
 	
 	_v_box_container.visible = true
 
 
 func hide_targeting_menu() -> void:
-	for node in combatant_node_map.values():
+	for node in combatant_node_map.values() as Array[CombatantView]:
+		node.deselect_combatant()
 		node.disable_click()
 	hide_battle_menu()
 
 
+func target_up() -> void:
+	current_target_idx += 1
+	if current_target_idx > targets.size() - 1:
+		current_target_idx = 0
+	select_current_target()
+
+
+func target_down() -> void:
+	current_target_idx -= 1
+	if current_target_idx < 0:
+		current_target_idx = targets.size() - 1
+	select_current_target()
+
+
+func choose_target() -> void:
+	target_chosen.emit(targets[current_target_idx])
+
+
+func select_current_target() -> void:
+	for target in targets:
+		combatant_node_map[target].deselect_combatant()
+	combatant_node_map[targets[current_target_idx]].select_combatant()
+
+
 func show_victory_screen() -> void:
 	_victory_screen.visible = true
+	_continue_button.grab_focus.call_deferred()
 
 
 func hide_victory_screen() -> void:
 	_victory_screen.visible = false
+
+
+func cancel_targeting() -> void:
+	hide_targeting_menu()
+	cancel.emit()
+
+
+func cancel_skill() -> void:
+	hide_battle_menu()
+	show_battle_menu(menu_combatant)

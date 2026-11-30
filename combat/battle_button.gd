@@ -25,3 +25,11 @@ func set_binding(skill_binding: Callable) -> void:
 func disable_button() -> void:
 	_button.disabled = true
 	_margin_container.modulate = Color(0.5, 0.5, 0.5, 1.0)
+
+
+func focus_button() -> void:
+	_button.grab_focus.call_deferred()
+
+
+func is_disabled() -> bool:
+	return _button.disabled

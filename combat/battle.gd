@@ -235,6 +235,9 @@ func _on_target_chosen(target: Combatant) -> void:
 
 
 func _on_cancel() -> void:
+	if state != BattleStates.SELECT_TARGET:
+		return
+	
 	chosen_skill = null
 	state = BattleStates.SELECT_ACTION
 	advance()

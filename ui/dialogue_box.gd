@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func show_dialogue(lines: Array[String]) -> void:
-	if is_active:
+	if is_active or TransitionLayer.is_active:
 		return
 	
 	is_active = true

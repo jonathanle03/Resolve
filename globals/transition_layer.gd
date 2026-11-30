@@ -23,6 +23,9 @@ func _ready() -> void:
 
 
 func load_next_scene_from_file(path: String) -> void:
+	if is_active:
+		return
+	
 	await _fade_out()
 	
 	get_tree().change_scene_to_file(path)
@@ -32,6 +35,9 @@ func load_next_scene_from_file(path: String) -> void:
 
 
 func load_next_scene_from_packed(scene: PackedScene) -> void:
+	if is_active:
+		return
+	
 	await _fade_out()
 	
 	get_tree().change_scene_to_packed(scene)
