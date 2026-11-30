@@ -6,8 +6,9 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nl4kv"]
 shader = ExtResource("2_k7kq4")
 shader_parameter/progress = 0.0
-shader_parameter/fading_out = true
+shader_parameter/fading_out = false
 shader_parameter/feather = 0.30000001425
+shader_parameter/angle = 0.10000000475
 
 [node name="TransitionLayer" type="CanvasLayer" unique_id=1678963021]
 script = ExtResource("1_apn7p")

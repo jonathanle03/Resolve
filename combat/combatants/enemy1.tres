@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="2_wp4n2"]
 [ext_resource type="Resource" uid="uid://ibnd6guue0lq" path="res://combat/skills/basic_attack.tres" id="3_abic2"]
 [ext_resource type="Resource" uid="uid://buwgtht7mud10" path="res://combat/skills/buff_attack.tres" id="5_caflt"]
-[ext_resource type="Texture2D" uid="uid://bi0kb0rthxohe" path="res://assets/Red_Warrior_Attack1.png" id="5_jpbjo"]
-[ext_resource type="Texture2D" uid="uid://c6pji74h2wr6g" path="res://assets/Red_Warrior_Idle.png" id="6_ebm75"]
+[ext_resource type="Texture2D" uid="uid://bi0kb0rthxohe" path="res://assets/characters/Red_Warrior_Attack1.png" id="5_jpbjo"]
+[ext_resource type="Texture2D" uid="uid://c6pji74h2wr6g" path="res://assets/characters/Red_Warrior_Idle.png" id="6_ebm75"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e5nxf"]
 atlas = ExtResource("5_jpbjo")

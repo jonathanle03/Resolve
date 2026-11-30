@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dsh8y6ogu1sfl"]
 
 [ext_resource type="Script" uid="uid://dgj0p46byj4ne" path="res://combat/battle.gd" id="1_5ssur"]
-[ext_resource type="Texture2D" uid="uid://dwtrb6gd1xebx" path="res://assets/Tilemap_color2.png" id="2_5ssur"]
+[ext_resource type="Texture2D" uid="uid://dwtrb6gd1xebx" path="res://assets/world/Tilemap_color2.png" id="2_5ssur"]
 [ext_resource type="Script" uid="uid://135xenhon7r" path="res://combat/battle_view.gd" id="2_tjrsf"]
 [ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/default_theme.tres" id="4_tjrsf"]
 
