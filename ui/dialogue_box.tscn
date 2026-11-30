@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://bnikbp4372x1f" path="res://ui/dialogue_box.gd" id="1_rc1id"]
 [ext_resource type="Texture2D" uid="uid://ctg5akheya6ky" path="res://assets/ui/Banner_Nine_Patch.png" id="2_rcpb6"]
 [ext_resource type="FontFile" uid="uid://ccawiofktqjpy" path="res://assets/m5x7.ttf" id="3_rcpb6"]
+[ext_resource type="AudioStream" uid="uid://bnc3uhx5m3vva" path="res://assets/blipSelect.wav" id="4_iei5c"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_18jcc"]
+random_pitch = 1.122462
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("4_iei5c")
 
 [node name="DialogueBox" type="CanvasLayer" unique_id=198563650]
 script = ExtResource("1_rc1id")
@@ -41,3 +48,8 @@ theme_override_fonts/font = ExtResource("3_rcpb6")
 theme_override_font_sizes/font_size = 48
 text = "insert dialogue here"
 autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1966199824]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_18jcc")
+volume_db = -12.0
