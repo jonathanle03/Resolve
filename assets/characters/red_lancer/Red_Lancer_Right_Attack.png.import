@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2lfykq60dpsv"
-path="res://.godot/imported/Red_Warrior_Run.png-9ace0efd8f3fc65fce5b350ba122d250.ctex"
+uid="uid://bccn6rv11t4ns"
+path="res://.godot/imported/Red_Lancer_Right_Attack.png-916a16c3be37b73fd0b26594a7dc5717.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Red_Warrior_Run.png"
-dest_files=["res://.godot/imported/Red_Warrior_Run.png-9ace0efd8f3fc65fce5b350ba122d250.ctex"]
+source_file="res://assets/characters/red_lancer/Red_Lancer_Right_Attack.png"
+dest_files=["res://.godot/imported/Red_Lancer_Right_Attack.png-916a16c3be37b73fd0b26594a7dc5717.ctex"]
 
 [params]
 

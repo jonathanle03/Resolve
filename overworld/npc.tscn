@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8hboctqavbpv"]
 
 [ext_resource type="Script" uid="uid://t6ava8rdpmyd" path="res://overworld/npc.gd" id="1_abqhh"]
-[ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/default_theme.tres" id="2_jleyg"]
+[ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="2_jleyg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0nanp"]
 radius = 11.0

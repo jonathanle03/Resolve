@@ -24,6 +24,8 @@ func _ready() -> void:
 
 
 func interact(player: Player) -> void:
+	_animated_sprite_2d.flip_h = player.global_position.x < global_position.x
+	
 	await DialogueBox.show_dialogue(dialogue)
 	
 	if heal_player:

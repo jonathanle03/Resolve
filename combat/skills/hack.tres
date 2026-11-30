@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://c8cvda6clpogp"]
+
+[ext_resource type="Script" uid="uid://b2p5oc64vvhud" path="res://combat/effects/effect.gd" id="1_dcuyh"]
+[ext_resource type="Script" uid="uid://l0nmott8qf82" path="res://combat/effects/damage_effect.gd" id="2_ufse5"]
+[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="3_xj860"]
+
+[sub_resource type="Resource" id="Resource_0qolj"]
+script = ExtResource("2_ufse5")
+ratio = 1.5
+metadata/_custom_type_script = "uid://l0nmott8qf82"
+
+[resource]
+script = ExtResource("3_xj860")
+name = "Hack"
+mana_cost = 2.0
+effects = Array[ExtResource("1_dcuyh")]([SubResource("Resource_0qolj")])
+target_type = 1
+metadata/_custom_type_script = "uid://dua2xmaf6ki56"

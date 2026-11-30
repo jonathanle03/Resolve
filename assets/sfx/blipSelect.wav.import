@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bnc3uhx5m3vva"
-path="res://.godot/imported/blipSelect.wav-8693d7912fd989b1effc56f78494a857.sample"
+path="res://.godot/imported/blipSelect.wav-e37bc62329ca70eeccb7e3ea3c55e787.sample"
 
 [deps]
 
-source_file="res://assets/blipSelect.wav"
-dest_files=["res://.godot/imported/blipSelect.wav-8693d7912fd989b1effc56f78494a857.sample"]
+source_file="res://assets/sfx/blipSelect.wav"
+dest_files=["res://.godot/imported/blipSelect.wav-e37bc62329ca70eeccb7e3ea3c55e787.sample"]
 
 [params]
 

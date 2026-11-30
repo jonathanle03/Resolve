@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://c1av2su34408v"]
+
+[ext_resource type="Script" uid="uid://b2p5oc64vvhud" path="res://combat/effects/effect.gd" id="1_w3ftk"]
+[ext_resource type="Script" uid="uid://d175na7vryfvq" path="res://combat/effects/apply_status_effect.gd" id="2_ehlfh"]
+[ext_resource type="Resource" uid="uid://dowh7tktps6by" path="res://combat/status_effects/attack_debuff_status.tres" id="3_25fch"]
+[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="4_0srt1"]
+
+[sub_resource type="Resource" id="Resource_kfjp7"]
+script = ExtResource("2_ehlfh")
+status = ExtResource("3_25fch")
+metadata/_custom_type_script = "uid://d175na7vryfvq"
+
+[resource]
+script = ExtResource("4_0srt1")
+name = "Bellow"
+mana_cost = 3.0
+effects = Array[ExtResource("1_w3ftk")]([SubResource("Resource_kfjp7")])
+target_type = 1
+metadata/_custom_type_script = "uid://dua2xmaf6ki56"

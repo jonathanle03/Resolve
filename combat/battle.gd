@@ -121,7 +121,8 @@ func _battle_start() -> void:
 	_battle_view.cancel.connect(_on_cancel)
 	_battle_view.continue_to_overworld.connect(_on_continue_to_overworld)
 	
-	await TransitionLayer.finished
+	if TransitionLayer.is_active:
+		await TransitionLayer.finished
 
 
 func _create_actions(skill: Skill, source: Combatant, targets: Array[Combatant]) -> Array[Action]:

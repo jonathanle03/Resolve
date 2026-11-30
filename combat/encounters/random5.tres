@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Encounter" format=3 uid="uid://cdt4mrkxw10g"]
+
+[ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="1_xff7e"]
+[ext_resource type="Resource" uid="uid://c5fomqqe6ih4w" path="res://combat/combatants/red_lancer.tres" id="3_b4ib3"]
+[ext_resource type="Script" uid="uid://yeuexryo10li" path="res://combat/model/encounter.gd" id="4_o3lp8"]
+
+[resource]
+script = ExtResource("4_o3lp8")
+enemies = Array[ExtResource("1_xff7e")]([ExtResource("3_b4ib3"), ExtResource("3_b4ib3")])
+metadata/_custom_type_script = "uid://yeuexryo10li"

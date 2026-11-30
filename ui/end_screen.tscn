@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mtwtyjlq7lkx"]
 
 [ext_resource type="Script" uid="uid://cfmkhugld3eb" path="res://ui/end_screen.gd" id="1_kq7ac"]
-[ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/default_theme.tres" id="1_s243q"]
+[ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="1_s243q"]
 
 [node name="EndScreen" type="Control" unique_id=690761490]
 layout_mode = 3

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chn2oyk85qt5m"]
 
 [ext_resource type="Script" uid="uid://cldr2o8ulh7ma" path="res://ui/game_over_screen.gd" id="1_iwahs"]
-[ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/default_theme.tres" id="1_pmiq4"]
+[ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="1_pmiq4"]
 
 [node name="GameOverScreen" type="Control" unique_id=690761490]
 layout_mode = 3

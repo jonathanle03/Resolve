@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4fse7x4pbhty"
-path="res://.godot/imported/Blue_Warrior_Attack2.png-c228cb3052ad48771eb237aaadece572.ctex"
+uid="uid://drx8rqa3rg3yx"
+path="res://.godot/imported/Blue_Warrior_Attack1.png-64c92d1d8dfbacf84713d9d563a4a3b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Blue_Warrior_Attack2.png"
-dest_files=["res://.godot/imported/Blue_Warrior_Attack2.png-c228cb3052ad48771eb237aaadece572.ctex"]
+source_file="res://assets/characters/blue_warrior/Blue_Warrior_Attack1.png"
+dest_files=["res://.godot/imported/Blue_Warrior_Attack1.png-64c92d1d8dfbacf84713d9d563a4a3b6.ctex"]
 
 [params]
 

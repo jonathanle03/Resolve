@@ -1,64 +1,63 @@
 [gd_resource type="Resource" script_class="CombatantDef" format=3 uid="uid://c4pn2wleqr1c1"]
 
-[ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="1_b0tfu"]
-[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="2_1xfer"]
-[ext_resource type="Resource" uid="uid://ibnd6guue0lq" path="res://combat/skills/basic_attack.tres" id="3_h0xgo"]
-[ext_resource type="Resource" uid="uid://cwqjxm13sqix8" path="res://combat/skills/poison_strike.tres" id="4_vk1uh"]
-[ext_resource type="Resource" uid="uid://ckaxnu7sig8kr" path="res://combat/skills/self_heal.tres" id="5_1e82u"]
-[ext_resource type="Resource" uid="uid://buwgtht7mud10" path="res://combat/skills/buff_attack.tres" id="6_4qylf"]
-[ext_resource type="Resource" uid="uid://c1av2su34408v" path="res://combat/skills/debuff_attack.tres" id="7_vdr6p"]
-[ext_resource type="Texture2D" uid="uid://drx8rqa3rg3yx" path="res://assets/characters/Blue_Warrior_Attack1.png" id="8_rjig5"]
-[ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/characters/Blue_Warrior_Idle.png" id="9_p6xes"]
+[ext_resource type="Resource" uid="uid://ibnd6guue0lq" path="res://combat/skills/basic_attack.tres" id="1_t4own"]
+[ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="2_jcr44"]
+[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="3_7f370"]
+[ext_resource type="Resource" uid="uid://cwqjxm13sqix8" path="res://combat/skills/poison_strike.tres" id="4_rbwpa"]
+[ext_resource type="Resource" uid="uid://ckaxnu7sig8kr" path="res://combat/skills/first_aid.tres" id="5_t4own"]
+[ext_resource type="Resource" uid="uid://buwgtht7mud10" path="res://combat/skills/focus.tres" id="6_2tcgq"]
+[ext_resource type="Texture2D" uid="uid://drx8rqa3rg3yx" path="res://assets/characters/blue_warrior/Blue_Warrior_Attack1.png" id="8_pc34r"]
+[ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/characters/blue_warrior/Blue_Warrior_Idle.png" id="9_flkqu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yj15b"]
-atlas = ExtResource("8_rjig5")
+atlas = ExtResource("8_pc34r")
 region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_miy7j"]
-atlas = ExtResource("8_rjig5")
+atlas = ExtResource("8_pc34r")
 region = Rect2(192, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5m4ar"]
-atlas = ExtResource("8_rjig5")
+atlas = ExtResource("8_pc34r")
 region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rdna1"]
-atlas = ExtResource("8_rjig5")
+atlas = ExtResource("8_pc34r")
 region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ux6ej"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nb7to"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(192, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g64i7"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wfs7f"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0eukq"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1oyg"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ddw4p"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(1152, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o8nch"]
-atlas = ExtResource("9_p6xes")
+atlas = ExtResource("9_flkqu")
 region = Rect2(1344, 0, 192, 192)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8seiq"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_t4own"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -108,12 +107,12 @@ animations = [{
 }]
 
 [resource]
-script = ExtResource("1_b0tfu")
-name = "Party Member 1"
-max_health = 150.0
-max_mana = 30.0
+script = ExtResource("2_jcr44")
+name = "Blue Swordsman"
+max_health = 300.0
+max_mana = 50.0
 attack = 8.0
-basic_attack = ExtResource("3_h0xgo")
-skills = Array[ExtResource("2_1xfer")]([ExtResource("4_vk1uh"), ExtResource("5_1e82u"), ExtResource("6_4qylf"), ExtResource("7_vdr6p")])
-sprites = SubResource("SpriteFrames_8seiq")
+basic_attack = ExtResource("1_t4own")
+skills = Array[ExtResource("3_7f370")]([ExtResource("4_rbwpa"), ExtResource("5_t4own"), ExtResource("6_2tcgq")])
+sprites = SubResource("SpriteFrames_t4own")
 metadata/_custom_type_script = "uid://b7rj3ty5ylpu2"
