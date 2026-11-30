@@ -3,6 +3,7 @@ extends Node2D
 
 
 signal target_node_chosen(target: CombatantView)
+signal target_node_hovered(target: CombatantView)
 
 
 @onready var _animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
@@ -12,10 +13,12 @@ signal target_node_chosen(target: CombatantView)
 @onready var _mana_label: Label = %ManaLabel
 @onready var _area_2d: Area2D = %Area2D
 @onready var _target_box: Sprite2D = %TargetBox
+@onready var _cursor: Sprite2D = %Cursor
 
 
 var initializing := true
 var flash_tween: Tween
+var cursor_tween: Tween
 
 var max_health: float:
 	set(amount):
@@ -53,7 +56,9 @@ func _ready() -> void:
 	assert(_animated_sprite_2d.material, "Combatant shader missing")
 	assert(_animated_sprite_2d.material is ShaderMaterial, "Combatant shader missing")
 	disable_click()
+	deselect_combatant()
 	_area_2d.input_event.connect(_on_area_2d_input_event)
+	_area_2d.mouse_entered.connect(_on_area_2d_mouse_entered)
 
 
 func initialize_bars(max_hp: float, curr_hp: float, max_mp: float, curr_mp: float) -> void:
@@ -164,6 +169,24 @@ func disable_click() -> void:
 	_target_box.visible = false
 
 
+func select_combatant() -> void:
+	if cursor_tween and cursor_tween.is_valid():
+		cursor_tween.kill()
+	
+	_cursor.position = Vector2(48.0, 58.0)
+	_cursor.visible = true
+	
+	cursor_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	cursor_tween.tween_property(_cursor, "position", Vector2(53.0, 68.0), 0.75)
+	cursor_tween.tween_property(_cursor, "position", Vector2(48.0, 58.0), 0.75)
+
+
+func deselect_combatant() -> void:
+	_cursor.visible = false
+	if cursor_tween and cursor_tween.is_valid():
+		cursor_tween.kill()
+
+
 func _set_health_label() -> void:
 	_health_label.text = "%.1f / %.1f" % [current_health, max_health]
 
@@ -198,3 +221,7 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shade_idx: int
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			target_node_chosen.emit(self)
+
+
+func _on_area_2d_mouse_entered() -> void:
+	target_node_hovered.emit(self)

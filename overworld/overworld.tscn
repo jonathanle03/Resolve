@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://dghh6argnhqkc" path="res://assets/world/Water Rocks_03.png" id="10_i8gr5"]
 [ext_resource type="Script" uid="uid://yeuexryo10li" path="res://combat/model/encounter.gd" id="11_85x44"]
 [ext_resource type="Resource" uid="uid://dbr02kaip7gy6" path="res://combat/encounters/boss1.tres" id="11_cdqt2"]
-[ext_resource type="Resource" uid="uid://bjkxdv44ks7o4" path="res://combat/encounters/test_encounter.tres" id="12_4eu0g"]
 [ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/characters/Blue_Warrior_Idle.png" id="12_nl4kv"]
 [ext_resource type="Resource" uid="uid://blmpcsf4cdjyx" path="res://combat/encounters/random2.tres" id="13_5ck1y"]
 
@@ -740,7 +739,7 @@ encounter = ExtResource("11_cdqt2")
 position = Vector2(-64, 320)
 sprites = SubResource("SpriteFrames_6tc4q")
 dialogue = Array[String](["Hey you!", "Rapiers are not swords!"])
-encounter = ExtResource("12_4eu0g")
+encounter = ExtResource("11_cdqt2")
 
 [node name="HealNPC" parent="." unique_id=970794185 instance=ExtResource("3_u2ss0")]
 position = Vector2(5216, 128)

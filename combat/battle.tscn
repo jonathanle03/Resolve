@@ -100,6 +100,7 @@ offset_left = 691.0
 offset_top = 416.0
 offset_right = 924.0
 offset_bottom = 608.0
+follow_focus = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 4
 

@@ -51,9 +51,11 @@ size_flags_horizontal = 4
 [node name="RetryBattleButton" type="Button" parent="ColorRect/VBoxContainer/ButtonsContainer" unique_id=952140355]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../ReturnToTitleButton")
 text = "Retry Battle"
 
 [node name="ReturnToTitleButton" type="Button" parent="ColorRect/VBoxContainer/ButtonsContainer" unique_id=1386317912]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_top = NodePath("../RetryBattleButton")
 text = "Return to Title"
