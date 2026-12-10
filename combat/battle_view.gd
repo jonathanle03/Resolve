@@ -109,6 +109,7 @@ func present(results: Array[Result]) -> void:
 			Result.ResultKind.DAMAGE:
 				if source:
 					await combatant_node_map[source].attack_animation()
+					AudioManager.play_audio(load("uid://chspssugwh6bj"), &"SFX", -9.0)
 				
 				combatant_node_map[target].attacked_animation()
 				combatant_node_map[target].set_health(result.health_after)
@@ -117,30 +118,37 @@ func present(results: Array[Result]) -> void:
 			Result.ResultKind.HEAL:
 				combatant_node_map[target].healed_animation()
 				combatant_node_map[target].set_health(result.health_after)
+				AudioManager.play_audio(load("uid://duieuee1j7jup"), &"SFX", -15.0)
 				await combatant_node_map[target].create_floating_text("%.1f" % result.amount, Color.GREEN, Motion.UP)
 				
 			Result.ResultKind.STATUS_APPLIED:
 				var text: String
 				var color: Color
 				var motion: Motion
+				var sound: AudioStream
 				
 				if result.status.category == StatusEffect.Category.BUFF:
 					text = "▲"
 					color = Color.ORANGE
 					motion = Motion.UP
+					sound = load("uid://cx8dtq6mql8ds")
 				elif result.status.category == StatusEffect.Category.DEBUFF:
 					text = "▼"
 					color = Color.NAVY_BLUE
 					motion = Motion.DOWN
+					sound = load("uid://7uk12h6e0wyp")
 				else:
 					text = "■"
 					color = Color.GRAY
 					motion = Motion.ARC
+					sound = load("uid://7uk12h6e0wyp") # Change when more than one neutral status is in the game
 				
 				combatant_node_map[target].applied_status_animation(color)
+				AudioManager.play_audio(sound, &"SFX", -15.0)
 				await combatant_node_map[target].create_floating_text(text, color, motion)
 			
 			Result.ResultKind.DEATH:
+				AudioManager.play_audio(load("uid://b8ou32skxran7"), &"SFX", -6.0)
 				await combatant_node_map[target].death_animation()
 			
 			Result.ResultKind.MANA_CHANGED:
@@ -263,6 +271,7 @@ func select_current_target() -> void:
 	for target in targets:
 		combatant_node_map[target].deselect_combatant()
 	combatant_node_map[targets[current_target_idx]].select_combatant()
+	AudioManager.play_audio(load("uid://c8ltryiqtxybg"), &"SFX", -6.0)
 
 
 func show_victory_screen() -> void:

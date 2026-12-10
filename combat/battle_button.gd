@@ -11,6 +11,8 @@ extends PanelContainer
 func _ready() -> void:
 	_skill_name_label.text = ""
 	_mana_cost_label.text = ""
+	_button.mouse_entered.connect(_on_button_mouse_entered)
+	_button.focus_entered.connect(_on_button_mouse_entered)
 
 
 func set_labels(skill_name: String, mana_cost: String) -> void:
@@ -33,3 +35,7 @@ func focus_button() -> void:
 
 func is_disabled() -> bool:
 	return _button.disabled
+
+
+func _on_button_mouse_entered() -> void:
+	AudioManager.play_audio(load("uid://c8ltryiqtxybg"), &"SFX", -6.0)
