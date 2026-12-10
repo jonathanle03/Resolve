@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://6guu5kj1edyk" path="res://overworld/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/characters/blue_warrior/Blue_Warrior_Idle.png" id="2_ks6t6"]
 [ext_resource type="Texture2D" uid="uid://daftd64tw1652" path="res://assets/characters/blue_warrior/Blue_Warrior_Run.png" id="3_skewn"]
+[ext_resource type="AudioStream" uid="uid://c2gun8gvxn3c8" path="res://assets/sfx/03_Step_grass_03-trim.wav" id="4_d1sw6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_skewn"]
 atlas = ExtResource("2_ks6t6")
@@ -122,6 +123,11 @@ height = 42.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_18jcc"]
 radius = 119.104996
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_18jcc"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("4_d1sw6")
+
 [node name="Player" type="CharacterBody2D" unique_id=998365929]
 collision_layer = 2
 collision_mask = 5
@@ -150,3 +156,10 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=365541450]
 position = Vector2(0, -30)
 shape = SubResource("CircleShape2D_18jcc")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=827484770]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_18jcc")
+volume_db = -8.0
+pitch_scale = 0.85
+bus = &"SFX"
