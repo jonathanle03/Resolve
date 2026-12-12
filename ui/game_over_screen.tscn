@@ -54,6 +54,7 @@ size_flags_horizontal = 4
 [node name="RetryBattleButton" type="Button" parent="ColorRect/VBoxContainer/ButtonsContainer" unique_id=952140355]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_top = NodePath("../ReturnToTitleButton")
 focus_neighbor_bottom = NodePath("../ReturnToTitleButton")
 text = "Retry Battle"
 script = ExtResource("4_rmaqg")
@@ -62,5 +63,6 @@ script = ExtResource("4_rmaqg")
 unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../RetryBattleButton")
+focus_neighbor_bottom = NodePath("../RetryBattleButton")
 text = "Return to Title"
 script = ExtResource("4_rmaqg")

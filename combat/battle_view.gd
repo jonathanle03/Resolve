@@ -189,6 +189,9 @@ func show_battle_menu(combatant: Combatant) -> void:
 			show_skill_menu(combatant)
 	)
 	
+	attack_button.assign_top_neighbor(skills_button)
+	skills_button.assign_bottom_neighbor(attack_button)
+	
 	_v_box_container.visible = true
 
 
@@ -222,6 +225,10 @@ func show_skill_menu(combatant: Combatant) -> void:
 	if not first_button:
 		first_button = back_button
 	first_button.focus_button()
+	
+	if first_button != back_button:
+		first_button.assign_top_neighbor(back_button)
+		back_button.assign_bottom_neighbor(first_button)
 	
 	_v_box_container.visible = true
 

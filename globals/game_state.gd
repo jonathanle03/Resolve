@@ -12,6 +12,9 @@ var returning_from_battle: bool
 
 
 func start_new_game() -> void:
+	if TransitionLayer.is_active:
+		return
+	
 	encounter = null
 	returning_from_battle = false
 	initialize_party()
@@ -19,6 +22,9 @@ func start_new_game() -> void:
 
 
 func start_battle(prev_position: Vector2, new_encounter: Encounter) -> void:
+	if TransitionLayer.is_active:
+		return
+	
 	overworld_position = prev_position
 	encounter = new_encounter
 	AudioManager.play_audio(ENCOUNTER_SOUND)

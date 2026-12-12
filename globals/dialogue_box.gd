@@ -23,6 +23,9 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if TransitionLayer.is_active:
+		return
+	
 	if event.is_action_pressed("interact") and not event.is_echo() and is_active:
 		if _line_finished:
 			line_advanced.emit()

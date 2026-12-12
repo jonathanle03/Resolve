@@ -37,3 +37,11 @@ func silence_button() -> void:
 
 func is_disabled() -> bool:
 	return _button.disabled
+
+
+func assign_top_neighbor(button: BattleButton) -> void:
+	_button.focus_neighbor_top = _button.get_path_to(button._button)
+
+
+func assign_bottom_neighbor(button: BattleButton) -> void:
+	_button.focus_neighbor_bottom = _button.get_path_to(button._button)
