@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="1_s243q"]
 [ext_resource type="AudioStream" uid="uid://dpb7k2g4swg2f" path="res://assets/music/22 - The Final of The Fantasy.wav" id="3_7ibj4"]
 [ext_resource type="Script" uid="uid://daibtl13t2gsx" path="res://sounds/sound_button.gd" id="4_ayll7"]
+[ext_resource type="Texture2D" uid="uid://datqms84vxfno" path="res://assets/ui/title_background_bright.png" id="4_cp4qi"]
 
 [node name="EndScreen" type="Control" unique_id=690761490]
 layout_mode = 3
@@ -16,6 +17,27 @@ theme = ExtResource("1_s243q")
 script = ExtResource("1_kq7ac")
 ending_music = ExtResource("3_7ibj4")
 
+[node name="Background" type="Control" parent="." unique_id=1458585760]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background1" type="TextureRect" parent="Background" unique_id=1811415685]
+layout_mode = 0
+offset_right = 2476.2856
+offset_bottom = 648.0
+texture = ExtResource("4_cp4qi")
+expand_mode = 1
+
+[node name="Background2" type="TextureRect" parent="Background" unique_id=554473921]
+layout_mode = 0
+offset_left = 2476.0
+offset_right = 4952.2856
+offset_bottom = 648.0
+texture = ExtResource("4_cp4qi")
+expand_mode = 1
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=932829986]
 layout_mode = 1
 anchors_preset = 15
@@ -23,6 +45,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 0.15686275)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=303260997]
 layout_mode = 1
@@ -42,7 +65,7 @@ theme_override_constants/separation = 50
 [node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=272030956]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 64
 text = "You Win!"
 horizontal_alignment = 1

@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://dghh6argnhqkc" path="res://assets/world/Water Rocks_03.png" id="10_i8gr5"]
 [ext_resource type="Script" uid="uid://yeuexryo10li" path="res://combat/model/encounter.gd" id="11_85x44"]
 [ext_resource type="Resource" uid="uid://dbr02kaip7gy6" path="res://combat/encounters/boss1.tres" id="11_cdqt2"]
-[ext_resource type="Resource" uid="uid://bjkxdv44ks7o4" path="res://combat/encounters/test_encounter.tres" id="12_4eu0g"]
 [ext_resource type="Texture2D" uid="uid://bj3u23elt8iot" path="res://assets/characters/blue_warrior/Blue_Warrior_Idle.png" id="12_nl4kv"]
 [ext_resource type="Resource" uid="uid://blmpcsf4cdjyx" path="res://combat/encounters/random2.tres" id="13_5ck1y"]
 [ext_resource type="Texture2D" uid="uid://dgngb2xnyu4sf" path="res://assets/characters/blue_pawn/Blue_Pawn_Idle.png" id="14_5wfvb"]
@@ -23,16 +22,16 @@
 [ext_resource type="Resource" uid="uid://c1dj1y8oe50g1" path="res://combat/encounters/random4.tres" id="19_5wfvb"]
 [ext_resource type="Resource" uid="uid://cdt4mrkxw10g" path="res://combat/encounters/random5.tres" id="20_w0t3k"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a076f"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5wfvb"]
 texture = ExtResource("1_nnj58")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_qxts3"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_a076f")
+sources/0 = SubResource("TileSetAtlasSource_5wfvb")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i8gr5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w0t3k"]
 texture = ExtResource("4_hfh87")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -82,9 +81,9 @@ texture_region_size = Vector2i(64, 64)
 
 [sub_resource type="TileSet" id="TileSet_vgrw3"]
 tile_size = Vector2i(64, 64)
-sources/1 = SubResource("TileSetAtlasSource_i8gr5")
+sources/1 = SubResource("TileSetAtlasSource_w0t3k")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hfh87"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3re14"]
 texture = ExtResource("4_hfh87")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
@@ -155,7 +154,7 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_hfh87")
+sources/0 = SubResource("TileSetAtlasSource_3re14")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4eu0g"]
 atlas = ExtResource("10_i8gr5")
@@ -773,12 +772,6 @@ position = Vector2(5568, -288)
 sprites = SubResource("SpriteFrames_6tc4q")
 dialogue = Array[String](["Are you the one taking out my men?", "I'll show you not to mess with the red swordsman!"])
 encounter = ExtResource("11_cdqt2")
-
-[node name="TestBossNPC" parent="." unique_id=805226233 instance=ExtResource("3_u2ss0")]
-position = Vector2(-64, 320)
-sprites = SubResource("SpriteFrames_6tc4q")
-dialogue = Array[String](["Hey you!", "Rapiers are not swords!"])
-encounter = ExtResource("12_4eu0g")
 
 [node name="HealNPC" parent="." unique_id=970794185 instance=ExtResource("3_u2ss0")]
 position = Vector2(5216, 128)
