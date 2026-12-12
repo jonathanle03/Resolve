@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cout2y252mlks" path="res://assets/world/Water Background color.png" id="1_nnj58"]
 [ext_resource type="Script" uid="uid://dqreb0vxwe471" path="res://overworld/overworld.gd" id="1_xp5fb"]
 [ext_resource type="PackedScene" uid="uid://bpn65tvu1pq6p" path="res://overworld/player.tscn" id="2_16ktt"]
+[ext_resource type="AudioStream" uid="uid://cvhattgvtlog8" path="res://assets/music/07 - Port Town.wav" id="2_w0t3k"]
 [ext_resource type="PackedScene" uid="uid://8hboctqavbpv" path="res://overworld/npc.tscn" id="3_u2ss0"]
 [ext_resource type="Texture2D" uid="uid://dwtrb6gd1xebx" path="res://assets/world/Tilemap_color2.png" id="4_hfh87"]
 [ext_resource type="Script" uid="uid://dn3y3mx0f2lmv" path="res://overworld/encounter_area.gd" id="5_uniiq"]
@@ -477,6 +478,7 @@ size = Vector2(1792, 1792)
 [node name="Overworld" type="Node2D" unique_id=887345934]
 y_sort_enabled = true
 script = ExtResource("1_xp5fb")
+overworld_music = ExtResource("2_w0t3k")
 
 [node name="Map" type="Node2D" parent="." unique_id=170631970]
 metadata/_edit_lock_ = true

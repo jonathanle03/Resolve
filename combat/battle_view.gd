@@ -14,7 +14,7 @@ enum Menu { NONE, MAIN, SKILLS, TARGETING }
 
 @onready var _v_box_container: VBoxContainer = %VBoxContainer
 @onready var _victory_screen: Control = %VictoryScreen
-@onready var _continue_button: Button = %ContinueButton
+@onready var _continue_button: SoundButton = %ContinueButton
 
 
 @onready var _enemy_1_marker: Marker2D = %Enemy1Marker
@@ -24,6 +24,16 @@ enum Menu { NONE, MAIN, SKILLS, TARGETING }
 @onready var _ally_2_marker: Marker2D = %Ally2Marker
 @onready var _ally_3_marker: Marker2D = %Ally3Marker
 
+
+@export var attack_sound: SoundDef
+@export var heal_sound: SoundDef
+@export var buff_sound: SoundDef
+@export var debuff_sound: SoundDef
+@export var death_sound: SoundDef
+
+@export var confirm_sound: SoundDef
+@export var hover_sound: SoundDef
+@export var decline_sound: SoundDef
 
 const COMBATANT := preload("uid://s15n5wdul107")
 const BATTLE_BUTTON := preload("uid://lmeawgpaf568")
@@ -42,8 +52,6 @@ func _ready() -> void:
 	ally_markers = [_ally_1_marker, _ally_2_marker, _ally_3_marker]
 	enemy_markers = [_enemy_1_marker, _enemy_2_marker, _enemy_3_marker]
 	_continue_button.pressed.connect(continue_to_overworld.emit)
-	_continue_button.mouse_entered.connect(_on_mouse_entered)
-	_continue_button.focus_entered.connect(_on_mouse_entered)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -99,6 +107,7 @@ func create_team_nodes(team: Array[Combatant], markers: Array[Marker2D], mirrore
 				
 				current_target_idx = found_idx
 				select_current_target()
+				AudioManager.play_audio(hover_sound)
 		)
 
 
@@ -111,7 +120,7 @@ func present(results: Array[Result]) -> void:
 			Result.ResultKind.DAMAGE:
 				if source:
 					await combatant_node_map[source].attack_animation()
-					AudioManager.play_audio(load("uid://chspssugwh6bj"), &"SFX", -9.0)
+					AudioManager.play_audio(attack_sound)
 				
 				combatant_node_map[target].attacked_animation()
 				combatant_node_map[target].set_health(result.health_after)
@@ -120,37 +129,37 @@ func present(results: Array[Result]) -> void:
 			Result.ResultKind.HEAL:
 				combatant_node_map[target].healed_animation()
 				combatant_node_map[target].set_health(result.health_after)
-				AudioManager.play_audio(load("uid://duieuee1j7jup"), &"SFX", -15.0)
+				AudioManager.play_audio(heal_sound)
 				await combatant_node_map[target].create_floating_text("%.1f" % result.amount, Color.GREEN, Motion.UP)
 				
 			Result.ResultKind.STATUS_APPLIED:
 				var text: String
 				var color: Color
 				var motion: Motion
-				var sound: AudioStream
+				var sound: SoundDef
 				
 				if result.status.category == StatusEffect.Category.BUFF:
 					text = "▲"
 					color = Color.ORANGE
 					motion = Motion.UP
-					sound = load("uid://cx8dtq6mql8ds")
+					sound = buff_sound
 				elif result.status.category == StatusEffect.Category.DEBUFF:
 					text = "▼"
 					color = Color.NAVY_BLUE
 					motion = Motion.DOWN
-					sound = load("uid://7uk12h6e0wyp")
+					sound = debuff_sound
 				else:
 					text = "■"
 					color = Color.GRAY
 					motion = Motion.ARC
-					sound = load("uid://7uk12h6e0wyp") # Change when more than one neutral status is in the game
+					sound = debuff_sound # Change when more than one neutral status is in the game
 				
 				combatant_node_map[target].applied_status_animation(color)
-				AudioManager.play_audio(sound, &"SFX", -15.0)
+				AudioManager.play_audio(sound)
 				await combatant_node_map[target].create_floating_text(text, color, motion)
 			
 			Result.ResultKind.DEATH:
-				AudioManager.play_audio(load("uid://b8ou32skxran7"), &"SFX", -6.0)
+				AudioManager.play_audio(death_sound)
 				await combatant_node_map[target].death_animation()
 			
 			Result.ResultKind.MANA_CHANGED:
@@ -208,6 +217,7 @@ func show_skill_menu(combatant: Combatant) -> void:
 	
 	back_button.set_labels("Back", "")
 	back_button.set_binding(cancel_skill)
+	back_button.silence_button()
 	
 	if not first_button:
 		first_button = back_button
@@ -240,6 +250,7 @@ func show_targeting_menu(skill: Skill, source: Combatant, valid_targets: Array[C
 	
 	back_button.set_labels("Back", "")
 	back_button.set_binding(cancel_targeting)
+	back_button.silence_button()
 	
 	_v_box_container.visible = true
 
@@ -256,6 +267,7 @@ func target_up() -> void:
 	if current_target_idx > targets.size() - 1:
 		current_target_idx = 0
 	select_current_target()
+	AudioManager.play_audio(hover_sound)
 
 
 func target_down() -> void:
@@ -263,22 +275,23 @@ func target_down() -> void:
 	if current_target_idx < 0:
 		current_target_idx = targets.size() - 1
 	select_current_target()
+	AudioManager.play_audio(hover_sound)
 
 
 func choose_target() -> void:
 	target_chosen.emit(targets[current_target_idx])
+	AudioManager.play_audio(confirm_sound)
 
 
 func select_current_target() -> void:
 	for target in targets:
 		combatant_node_map[target].deselect_combatant()
 	combatant_node_map[targets[current_target_idx]].select_combatant()
-	AudioManager.play_audio(load("uid://c8ltryiqtxybg"), &"SFX", -6.0)
 
 
 func show_victory_screen() -> void:
 	_victory_screen.visible = true
-	_continue_button.grab_focus.call_deferred()
+	_continue_button.focus_silently()
 
 
 func hide_victory_screen() -> void:
@@ -286,14 +299,12 @@ func hide_victory_screen() -> void:
 
 
 func cancel_targeting() -> void:
+	AudioManager.play_audio(decline_sound)
 	hide_targeting_menu()
 	cancel.emit()
 
 
 func cancel_skill() -> void:
+	AudioManager.play_audio(decline_sound)
 	hide_battle_menu()
 	show_battle_menu(menu_combatant)
-
-
-func _on_mouse_entered() -> void:
-	AudioManager.play_audio(load("uid://c8ltryiqtxybg"), &"SFX", -6.0)

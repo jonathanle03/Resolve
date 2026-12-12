@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://bs8vnji6andob"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_ahokw"]
+[ext_resource type="AudioStream" uid="uid://crnd536solnqh" path="res://assets/sfx/029_Decline_09.wav" id="2_sqxuw"]
+
+[resource]
+script = ExtResource("1_ahokw")
+stream = ExtResource("2_sqxuw")
+volume_db = -6.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

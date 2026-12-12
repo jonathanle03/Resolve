@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://brmmlrjj4d4jh"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_5odrm"]
+[ext_resource type="AudioStream" uid="uid://chspssugwh6bj" path="res://assets/sfx/22_Slash_04.wav" id="2_c167n"]
+
+[resource]
+script = ExtResource("1_5odrm")
+stream = ExtResource("2_c167n")
+volume_db = -9.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

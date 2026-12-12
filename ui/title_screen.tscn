@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="1_bor1v"]
 [ext_resource type="Script" uid="uid://cqjyf4b51ppha" path="res://ui/title_screen.gd" id="1_fgkus"]
+[ext_resource type="AudioStream" uid="uid://dpb7k2g4swg2f" path="res://assets/music/22 - The Final of The Fantasy.wav" id="3_qer0c"]
+[ext_resource type="Script" uid="uid://daibtl13t2gsx" path="res://sounds/sound_button.gd" id="4_dk6f0"]
 
 [node name="TitleScreen" type="Control" unique_id=690761490]
 layout_mode = 3
@@ -12,6 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bor1v")
 script = ExtResource("1_fgkus")
+title_music = ExtResource("3_qer0c")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=932829986]
 layout_mode = 1
@@ -52,3 +55,4 @@ size_flags_horizontal = 4
 unique_name_in_owner = true
 layout_mode = 2
 text = "Play"
+script = ExtResource("4_dk6f0")

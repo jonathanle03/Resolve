@@ -1,6 +1,10 @@
 extends Node
 
 
+const ENCOUNTER_SOUND := preload("uid://b6yjjxidrptkx")
+const HEAL_SOUND := preload("uid://clqypikrikl71")
+
+
 var overworld_position: Vector2
 var party_members: Array[PartyMember]
 var encounter: Encounter
@@ -17,7 +21,7 @@ func start_new_game() -> void:
 func start_battle(prev_position: Vector2, new_encounter: Encounter) -> void:
 	overworld_position = prev_position
 	encounter = new_encounter
-	AudioManager.play_audio(load("uid://w5rre5um7l4g"), &"SFX", -12.0)
+	AudioManager.play_audio(ENCOUNTER_SOUND)
 	TransitionLayer.load_next_scene_from_file("uid://dsh8y6ogu1sfl")
 
 
@@ -32,4 +36,4 @@ func initialize_party() -> void:
 func full_heal_party() -> void:
 	for party_member in party_members:
 		party_member.full_heal()
-	AudioManager.play_audio(load("uid://duieuee1j7jup"), &"SFX", -12.0)
+	AudioManager.play_audio(HEAL_SOUND)

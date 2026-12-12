@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://b7qjidtuk5xe2"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_o3syt"]
+[ext_resource type="AudioStream" uid="uid://cx8dtq6mql8ds" path="res://assets/sfx/16_Atk_buff_04.wav" id="2_j8sok"]
+
+[resource]
+script = ExtResource("1_o3syt")
+stream = ExtResource("2_j8sok")
+volume_db = -15.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

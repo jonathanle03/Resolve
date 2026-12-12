@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="1_e401f"]
 [ext_resource type="Script" uid="uid://uttt78u30471" path="res://combat/battle_button.gd" id="1_oq6w3"]
+[ext_resource type="Script" uid="uid://daibtl13t2gsx" path="res://sounds/sound_button.gd" id="3_vs7ee"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_18jcc"]
 
@@ -17,6 +18,7 @@ script = ExtResource("1_oq6w3")
 [node name="Button" type="Button" parent="." unique_id=579841936]
 unique_name_in_owner = true
 layout_mode = 2
+script = ExtResource("3_vs7ee")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=835388888]
 unique_name_in_owner = true

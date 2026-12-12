@@ -7,4 +7,5 @@ script = ExtResource("1_exsf0")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1139863480]
 unique_name_in_owner = true
+volume_db = -18.0
 bus = &"Music"

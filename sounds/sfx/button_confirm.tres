@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://cfbrk0oqgn1t3"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_a3s0m"]
+[ext_resource type="AudioStream" uid="uid://1rtljsy6lne7" path="res://assets/sfx/013_Confirm_03.wav" id="2_s0eb1"]
+
+[resource]
+script = ExtResource("1_a3s0m")
+stream = ExtResource("2_s0eb1")
+volume_db = -6.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

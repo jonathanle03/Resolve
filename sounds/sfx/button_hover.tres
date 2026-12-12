@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://cdf0ekb1us784"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_plw3x"]
+[ext_resource type="AudioStream" uid="uid://c8ltryiqtxybg" path="res://assets/sfx/001_Hover_01.wav" id="2_lch62"]
+
+[resource]
+script = ExtResource("1_plw3x")
+stream = ExtResource("2_lch62")
+volume_db = -6.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

@@ -26,9 +26,9 @@ func load_next_scene_from_file(path: String) -> void:
 	if is_active:
 		return
 	
+	AudioManager.fade_out_music()
 	await _fade_out()
 	
-	AudioManager.stop_music()
 	get_tree().change_scene_to_file(path)
 	await get_tree().create_timer(0.5).timeout
 	
@@ -39,9 +39,9 @@ func load_next_scene_from_packed(scene: PackedScene) -> void:
 	if is_active:
 		return
 	
+	AudioManager.fade_out_music()
 	await _fade_out()
 	
-	AudioManager.stop_music()
 	get_tree().change_scene_to_packed(scene)
 	await get_tree().create_timer(0.5).timeout
 	

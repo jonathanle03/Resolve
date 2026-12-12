@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://kmshe88ikr10"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_0d2kn"]
+[ext_resource type="AudioStream" uid="uid://b8ou32skxran7" path="res://assets/sfx/69_Enemy_death_01.wav" id="2_xp6n2"]
+
+[resource]
+script = ExtResource("1_0d2kn")
+stream = ExtResource("2_xp6n2")
+volume_db = -6.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

@@ -4,8 +4,11 @@ extends Node2D
 @onready var _player: Player = %Player
 
 
+@export var overworld_music: AudioStream
+
+
 func _ready() -> void:
-	AudioManager.play_music(load("uid://cvhattgvtlog8"), -18.0)
+	AudioManager.play_music(overworld_music)
 	
 	if GameState.returning_from_battle:
 		_player.global_position = GameState.overworld_position

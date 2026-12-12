@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://b6yjjxidrptkx"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_jetua"]
+[ext_resource type="AudioStream" uid="uid://w5rre5um7l4g" path="res://assets/sfx/55_Encounter_02.wav" id="2_rawot"]
+
+[resource]
+script = ExtResource("1_jetua")
+stream = ExtResource("2_rawot")
+volume_db = -12.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

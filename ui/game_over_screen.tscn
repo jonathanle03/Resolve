@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cldr2o8ulh7ma" path="res://ui/game_over_screen.gd" id="1_iwahs"]
 [ext_resource type="Theme" uid="uid://c3ax2ll31krft" path="res://assets/ui/default_theme.tres" id="1_pmiq4"]
+[ext_resource type="AudioStream" uid="uid://deelrbm26oxxf" path="res://assets/music/18 - Never Give Up.wav" id="3_e20le"]
+[ext_resource type="Script" uid="uid://daibtl13t2gsx" path="res://sounds/sound_button.gd" id="4_rmaqg"]
 
 [node name="GameOverScreen" type="Control" unique_id=690761490]
 layout_mode = 3
@@ -12,6 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_pmiq4")
 script = ExtResource("1_iwahs")
+game_over_music = ExtResource("3_e20le")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=932829986]
 layout_mode = 1
@@ -53,9 +56,11 @@ unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../ReturnToTitleButton")
 text = "Retry Battle"
+script = ExtResource("4_rmaqg")
 
 [node name="ReturnToTitleButton" type="Button" parent="ColorRect/VBoxContainer/ButtonsContainer" unique_id=1386317912]
 unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../RetryBattleButton")
 text = "Return to Title"
+script = ExtResource("4_rmaqg")

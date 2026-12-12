@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SoundDef" format=3 uid="uid://dk48suso44ohu"]
+
+[ext_resource type="Script" uid="uid://drcsxmri0xn56" path="res://sounds/sound_def.gd" id="1_mauoe"]
+[ext_resource type="AudioStream" uid="uid://7uk12h6e0wyp" path="res://assets/sfx/21_Debuff_01.wav" id="2_xsxso"]
+
+[resource]
+script = ExtResource("1_mauoe")
+stream = ExtResource("2_xsxso")
+volume_db = -15.0
+metadata/_custom_type_script = "uid://drcsxmri0xn56"

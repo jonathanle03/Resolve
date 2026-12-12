@@ -2,7 +2,7 @@ class_name BattleButton
 extends PanelContainer
 
 
-@onready var _button: Button = %Button
+@onready var _button: SoundButton = %Button
 @onready var _margin_container: MarginContainer = %MarginContainer
 @onready var _skill_name_label: Label = %SkillNameLabel
 @onready var _mana_cost_label: Label = %ManaCostLabel
@@ -11,8 +11,6 @@ extends PanelContainer
 func _ready() -> void:
 	_skill_name_label.text = ""
 	_mana_cost_label.text = ""
-	_button.mouse_entered.connect(_on_button_mouse_entered)
-	_button.focus_entered.connect(_on_button_mouse_entered)
 
 
 func set_labels(skill_name: String, mana_cost: String) -> void:
@@ -30,12 +28,12 @@ func disable_button() -> void:
 
 
 func focus_button() -> void:
-	_button.grab_focus.call_deferred()
+	_button.focus_silently()
+
+
+func silence_button() -> void:
+	_button.silence_press()
 
 
 func is_disabled() -> bool:
 	return _button.disabled
-
-
-func _on_button_mouse_entered() -> void:
-	AudioManager.play_audio(load("uid://c8ltryiqtxybg"), &"SFX", -6.0)
