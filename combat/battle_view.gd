@@ -42,6 +42,8 @@ func _ready() -> void:
 	ally_markers = [_ally_1_marker, _ally_2_marker, _ally_3_marker]
 	enemy_markers = [_enemy_1_marker, _enemy_2_marker, _enemy_3_marker]
 	_continue_button.pressed.connect(continue_to_overworld.emit)
+	_continue_button.mouse_entered.connect(_on_mouse_entered)
+	_continue_button.focus_entered.connect(_on_mouse_entered)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -291,3 +293,7 @@ func cancel_targeting() -> void:
 func cancel_skill() -> void:
 	hide_battle_menu()
 	show_battle_menu(menu_combatant)
+
+
+func _on_mouse_entered() -> void:
+	AudioManager.play_audio(load("uid://c8ltryiqtxybg"), &"SFX", -6.0)

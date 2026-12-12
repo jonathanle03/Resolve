@@ -13,6 +13,8 @@ func _ready() -> void:
 	_retry_battle_button.focus_entered.connect(_on_mouse_entered)
 	_return_to_title_button.focus_entered.connect(_on_mouse_entered)
 	_retry_battle_button.grab_focus.call_deferred()
+	
+	AudioManager.play_music(load("uid://deelrbm26oxxf"), -18.0)
 
 
 func _on_retry_battle_button_pressed() -> void:

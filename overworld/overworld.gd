@@ -5,6 +5,8 @@ extends Node2D
 
 
 func _ready() -> void:
+	AudioManager.play_music(load("uid://cvhattgvtlog8"), -18.0)
+	
 	if GameState.returning_from_battle:
 		_player.global_position = GameState.overworld_position
 		GameState.returning_from_battle = false

@@ -123,6 +123,9 @@ func _battle_start() -> void:
 	
 	if TransitionLayer.is_active:
 		await TransitionLayer.finished
+	
+	assert(GameState.encounter.music, "No music set in encounter")
+	AudioManager.play_music(GameState.encounter.music, -18.0)
 
 
 func _create_actions(skill: Skill, source: Combatant, targets: Array[Combatant]) -> Array[Action]:
@@ -148,6 +151,7 @@ func _present_and_check_battle_outcome(results: Array[Result], next_state: Battl
 	elif _is_team_dead(enemy_team):
 		print("Victory!")
 		_battle_view.show_victory_screen()
+		AudioManager.play_music(load("uid://byepnctpr47l0"), -18.0)
 		return BattleStates.VICTORY
 	elif current_combatant.is_dead:
 		return BattleStates.RESOLVE_TURN_START
