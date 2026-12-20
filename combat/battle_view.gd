@@ -133,30 +133,26 @@ func present(results: Array[Result]) -> void:
 				await combatant_node_map[target].create_floating_text("%.1f" % result.amount, Color.GREEN, Motion.UP)
 				
 			Result.ResultKind.STATUS_APPLIED:
-				var text: String
 				var color: Color
 				var motion: Motion
 				var sound: SoundDef
 				
 				if result.status.category == StatusEffect.Category.BUFF:
-					text = "▲"
 					color = Color.ORANGE
 					motion = Motion.UP
 					sound = buff_sound
 				elif result.status.category == StatusEffect.Category.DEBUFF:
-					text = "▼"
 					color = Color.NAVY_BLUE
 					motion = Motion.DOWN
 					sound = debuff_sound
 				else:
-					text = "■"
 					color = Color.GRAY
 					motion = Motion.ARC
 					sound = debuff_sound # Change when more than one neutral status is in the game
 				
 				combatant_node_map[target].applied_status_animation(color)
 				AudioManager.play_audio(sound)
-				await combatant_node_map[target].create_floating_text(text, color, motion)
+				await combatant_node_map[target].create_floating_icon(result.status.icon, motion)
 			
 			Result.ResultKind.DEATH:
 				AudioManager.play_audio(death_sound)

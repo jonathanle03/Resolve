@@ -8,6 +8,7 @@ enum Category { NEUTRAL, BUFF, DEBUFF }
 @export var name: String
 @export var duration: int
 @export var category: Category
+@export var icon: Texture2D
 @export var on_apply_effects: Array[Effect]
 @export var on_remove_effects: Array[Effect]
 @export var on_turn_start_effects: Array[Effect]

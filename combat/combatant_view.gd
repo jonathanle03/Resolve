@@ -130,33 +130,24 @@ func applied_status_animation(color: Color) -> void:
 
 func create_floating_text(text: String, color: Color, motion: BattleView.Motion) -> void:
 	var label := Label.new()
-	label.theme = load("uid://c3ax2ll31krft")
 	add_child(label)	
+	label.theme = load("uid://c3ax2ll31krft")
 	label.text = text
 	label.position = Vector2(-70.0 if _animated_sprite_2d.flip_h else 50.0, 0)
 	label.modulate = color
 	
-	var label_tween := create_tween()
-	match motion:
-		BattleView.Motion.UP:
-			label_tween.tween_property(label, "position:y", -50.0, 0.5).as_relative()
-		
-		BattleView.Motion.DOWN:
-			label.position.y -= 50.0
-			label_tween.tween_property(label, "position:y", 50.0, 0.5).as_relative()
-		
-		BattleView.Motion.ARC:
-			label.position.y -= 20.0
-			var start_position = label.position
-			label_tween.tween_method(
-				func (t: float) -> void:
-					label.position.y = start_position.y - 50.0 * 4 * t * (1 - t)
-			, 0.0, 1.0, 0.5
-			)
-		
-	label_tween.tween_property(label, "modulate:a", 0.0, 0.3)
-	label_tween.finished.connect(label.queue_free)
-	await label_tween.finished
+	await _float_node(label, motion)
+
+
+func create_floating_icon(icon: Texture2D, motion: BattleView.Motion) -> void:
+	assert(icon, "No icon set for status effect")
+	var sprite := Sprite2D.new()
+	add_child(sprite)
+	sprite.texture = icon
+	sprite.position = Vector2(-70.0 if _animated_sprite_2d.flip_h else 50.0, 0)
+	sprite.centered = false
+	
+	await _float_node(sprite, motion)
 
 
 func enable_click() -> void:
@@ -215,6 +206,31 @@ func _flash_color(color: Color) -> void:
 	)
 	
 	await flash_tween.finished
+
+
+func _float_node(node: CanvasItem, motion: BattleView.Motion) -> void:
+	var tween := create_tween()
+	
+	match motion:
+		BattleView.Motion.UP:
+			tween.tween_property(node, "position:y", -50.0, 0.5).as_relative()
+		
+		BattleView.Motion.DOWN:
+			node.position.y -= 50.0
+			tween.tween_property(node, "position:y", 50.0, 0.5).as_relative()
+		
+		BattleView.Motion.ARC:
+			node.position.y -= 20.0
+			var start_position = node.position
+			tween.tween_method(
+				func (t: float) -> void:
+					node.position.y = start_position.y - 50.0 * 4 * t * (1 - t)
+			, 0.0, 1.0, 0.5
+			)
+	
+	tween.tween_property(node, "modulate:a", 0.0, 0.3)
+	tween.finished.connect(node.queue_free)
+	await tween.finished
 
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shade_idx: int) -> void:

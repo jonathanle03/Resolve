@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://ca6fwkf7v5mnm"]
 
 [ext_resource type="Script" uid="uid://b2p5oc64vvhud" path="res://combat/effects/effect.gd" id="1_7nf1r"]
+[ext_resource type="Texture2D" uid="uid://sft2slxv5l6o" path="res://assets/ui/fb609.png" id="1_lyliv"]
 [ext_resource type="Script" uid="uid://bcolho4n5g53b" path="res://combat/model/status_effect.gd" id="2_r2nkp"]
 [ext_resource type="Script" uid="uid://cbkfqg1c0hku0" path="res://combat/effects/modify_stat_effect.gd" id="2_wnvqj"]
 
@@ -19,6 +20,7 @@ script = ExtResource("2_r2nkp")
 name = "Attack Buff"
 duration = 3
 category = 1
+icon = ExtResource("1_lyliv")
 on_apply_effects = Array[ExtResource("1_7nf1r")]([SubResource("Resource_wnvqj")])
 on_remove_effects = Array[ExtResource("1_7nf1r")]([SubResource("Resource_e1t4q")])
 metadata/_custom_type_script = "uid://bcolho4n5g53b"
