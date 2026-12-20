@@ -109,8 +109,8 @@ animations = [{
 [resource]
 script = ExtResource("2_jcr44")
 name = "Blue Swordsman"
-max_health = 300.0
-max_mana = 50.0
+max_health = 150.0
+max_mana = 40.0
 attack = 8.0
 basic_attack = ExtResource("1_t4own")
 skills = Array[ExtResource("3_7f370")]([ExtResource("4_rbwpa"), ExtResource("5_t4own"), ExtResource("6_2tcgq")])

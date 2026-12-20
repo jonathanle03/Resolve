@@ -129,7 +129,7 @@ animations = [{
 [resource]
 script = ExtResource("2_uvre2")
 name = "Red Lancer"
-max_health = 75.0
+max_health = 40.0
 max_mana = 10.0
 attack = 5.0
 basic_attack = ExtResource("1_n7nt7")

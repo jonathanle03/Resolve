@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://b7rj3ty5ylpu2" path="res://combat/model/combatant_def.gd" id="2_3sd20"]
 [ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="3_1x32o"]
 [ext_resource type="Resource" uid="uid://c8cvda6clpogp" path="res://combat/skills/hack.tres" id="4_3sd20"]
-[ext_resource type="Resource" uid="uid://ckaxnu7sig8kr" path="res://combat/skills/first_aid.tres" id="5_1x32o"]
+[ext_resource type="Resource" uid="uid://ei51pjai8grd" path="res://combat/skills/prayer.tres" id="5_3sd20"]
 [ext_resource type="Texture2D" uid="uid://bumen21342l5i" path="res://assets/characters/red_axe_pawn/Red_Pawn_Interact Axe.png" id="5_dcyns"]
 [ext_resource type="Texture2D" uid="uid://bqm5owb77uoox" path="res://assets/characters/red_axe_pawn/Red_Pawn_Idle Axe.png" id="6_3sd20"]
 
@@ -122,10 +122,10 @@ animations = [{
 [resource]
 script = ExtResource("2_3sd20")
 name = "Red Axeman"
-max_health = 50.0
+max_health = 25.0
 max_mana = 15.0
 attack = 4.0
 basic_attack = ExtResource("1_dcyns")
-skills = Array[ExtResource("3_1x32o")]([ExtResource("4_3sd20"), ExtResource("5_1x32o")])
+skills = Array[ExtResource("3_1x32o")]([ExtResource("4_3sd20"), ExtResource("5_3sd20")])
 sprites = SubResource("SpriteFrames_dcyns")
 metadata/_custom_type_script = "uid://b7rj3ty5ylpu2"

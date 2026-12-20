@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://ei51pjai8grd"]
+
+[ext_resource type="Script" uid="uid://b2p5oc64vvhud" path="res://combat/effects/effect.gd" id="1_5j4vu"]
+[ext_resource type="Script" uid="uid://dua2xmaf6ki56" path="res://combat/model/skill.gd" id="2_eyont"]
+[ext_resource type="Script" uid="uid://cvgukephrkf02" path="res://combat/effects/heal_effect.gd" id="2_ucuw3"]
+
+[sub_resource type="Resource" id="Resource_ucuw3"]
+script = ExtResource("2_ucuw3")
+ratio = 2.5
+metadata/_custom_type_script = "uid://cvgukephrkf02"
+
+[resource]
+script = ExtResource("2_eyont")
+name = "Prayer"
+mana_cost = 3.0
+effects = Array[ExtResource("1_5j4vu")]([SubResource("Resource_ucuw3")])
+metadata/_custom_type_script = "uid://dua2xmaf6ki56"

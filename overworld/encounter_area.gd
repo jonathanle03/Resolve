@@ -4,8 +4,8 @@ extends Area2D
 @export var encounters: Array[Encounter]
 
 
-const MIN_DISTANCE := 750.0
-const MAX_DISTANCE := 1500.0
+const MIN_DISTANCE := 1250.0
+const MAX_DISTANCE := 1750.0
 
 
 var distance_moved := 0.0
@@ -21,6 +21,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	
 	threshold = randf_range(MIN_DISTANCE, MAX_DISTANCE)
+	print(threshold)
 
 
 func _physics_process(delta: float) -> void:

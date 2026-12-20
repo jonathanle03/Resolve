@@ -237,7 +237,7 @@ func hide_battle_menu() -> void:
 	_v_box_container.visible = false
 
 
-func show_targeting_menu(skill: Skill, source: Combatant, valid_targets: Array[Combatant]) -> void:
+func show_targeting_menu(_skill: Skill, _source: Combatant, valid_targets: Array[Combatant]) -> void:
 	menu_state = Menu.TARGETING
 	
 	targets = valid_targets

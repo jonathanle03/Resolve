@@ -212,7 +212,7 @@ func _set_next_combatant() -> void:
 
 
 # Update when different skill types exist
-func _get_targets(skill: Skill, source: Combatant, allies: Array[Combatant], enemies: Array[Combatant]) -> Array[Combatant]:
+func _get_targets(skill: Skill, source: Combatant, _allies: Array[Combatant], enemies: Array[Combatant]) -> Array[Combatant]:
 	var valid_targets: Array[Combatant]
 	match skill.target_type:
 		Skill.TargetType.SELF:

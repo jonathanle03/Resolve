@@ -109,7 +109,7 @@ animations = [{
 [resource]
 script = ExtResource("2_i30pu")
 name = "Red Swordsman"
-max_health = 100.0
+max_health = 50.0
 max_mana = 20.0
 attack = 6.0
 basic_attack = ExtResource("1_4lpd3")
