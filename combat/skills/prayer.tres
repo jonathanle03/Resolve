@@ -14,4 +14,5 @@ script = ExtResource("2_eyont")
 name = "Prayer"
 mana_cost = 3.0
 effects = Array[ExtResource("1_5j4vu")]([SubResource("Resource_ucuw3")])
+description = "Heals 250% of attack as health."
 metadata/_custom_type_script = "uid://dua2xmaf6ki56"

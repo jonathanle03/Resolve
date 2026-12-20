@@ -14,4 +14,5 @@ script = ExtResource("2_5616g")
 name = "Basic Attack"
 effects = Array[ExtResource("1_fushb")]([SubResource("Resource_0qolj")])
 target_type = 1
+description = "Deals 100% of attack as damage."
 metadata/_custom_type_script = "uid://dua2xmaf6ki56"

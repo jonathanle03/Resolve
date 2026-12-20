@@ -22,4 +22,5 @@ name = "Poison Strike"
 mana_cost = 5.0
 effects = Array[ExtResource("1_hsrv2")]([SubResource("Resource_yry4e"), SubResource("Resource_xbvhe")])
 target_type = 1
+description = "Deals 125% of attack as damage and poisons, dealing 2.0 damage every turn for 4 turns."
 metadata/_custom_type_script = "uid://dua2xmaf6ki56"

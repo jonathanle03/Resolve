@@ -15,4 +15,5 @@ script = ExtResource("4_itgrr")
 name = "Focus"
 mana_cost = 3.0
 effects = Array[ExtResource("1_hqawg")]([SubResource("Resource_4mbnv")])
+description = "Buffs attack by 2.0 for 5 turns."
 metadata/_custom_type_script = "uid://dua2xmaf6ki56"

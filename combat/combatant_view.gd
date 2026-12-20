@@ -2,8 +2,8 @@ class_name CombatantView
 extends Node2D
 
 
-signal target_node_chosen(target: CombatantView)
-signal target_node_hovered(target: CombatantView)
+signal target_node_chosen()
+signal target_node_hovered()
 
 
 @onready var _animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
@@ -236,8 +236,8 @@ func _float_node(node: CanvasItem, motion: BattleView.Motion) -> void:
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shade_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			target_node_chosen.emit(self)
+			target_node_chosen.emit()
 
 
 func _on_area_2d_mouse_entered() -> void:
-	target_node_hovered.emit(self)
+	target_node_hovered.emit()

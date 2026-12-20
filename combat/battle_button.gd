@@ -18,8 +18,13 @@ func set_labels(skill_name: String, mana_cost: String) -> void:
 	_mana_cost_label.text = mana_cost
 
 
-func set_binding(skill_binding: Callable) -> void:
+func set_pressed_binding(skill_binding: Callable) -> void:
 	_button.pressed.connect(skill_binding)
+
+
+func set_hovered_binding(skill_binding: Callable) -> void:
+	_button.mouse_entered.connect(skill_binding)
+	_button.focus_entered.connect(skill_binding)
 
 
 func disable_button() -> void:

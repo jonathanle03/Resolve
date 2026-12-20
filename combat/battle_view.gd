@@ -13,6 +13,7 @@ enum Menu { NONE, MAIN, SKILLS, TARGETING }
 
 
 @onready var _v_box_container: VBoxContainer = %VBoxContainer
+@onready var _label: Label = %Label
 @onready var _victory_screen: Control = %VictoryScreen
 @onready var _continue_button: SoundButton = %ContinueButton
 
@@ -44,6 +45,7 @@ var ally_markers: Array[Marker2D]
 var enemy_markers: Array[Marker2D]
 var targets: Array[Combatant]
 var current_target_idx := 0
+var prev_target: Combatant
 var menu_state := Menu.NONE
 var menu_combatant: Combatant
 
@@ -93,11 +95,16 @@ func create_team_nodes(team: Array[Combatant], markers: Array[Marker2D], mirrore
 			combatant_node.mirror()
 		
 		combatant_node.target_node_chosen.connect(
-			func(_target_node: CombatantView) -> void:
-				target_chosen.emit(combatant)
+			func() -> void:
+				var found_idx := targets.find(combatant)
+				if found_idx < 0:
+					return
+				
+				current_target_idx = found_idx
+				choose_target()
 		)
 		combatant_node.target_node_hovered.connect(
-			func(_target_node: CombatantView) -> void:
+			func() -> void:
 				if menu_state != Menu.TARGETING:
 					return
 				
@@ -173,13 +180,13 @@ func show_battle_menu(combatant: Combatant) -> void:
 	attack_button.focus_button()
 	
 	attack_button.set_labels("Attack", "")
-	attack_button.set_binding(skill_chosen.emit.bind(combatant.basic_attack))
+	attack_button.set_pressed_binding(skill_chosen.emit.bind(combatant.basic_attack))
 	
 	var skills_button: BattleButton = BATTLE_BUTTON.instantiate()
 	_v_box_container.add_child(skills_button)
 	
 	skills_button.set_labels("Skills", "")
-	skills_button.set_binding(
+	skills_button.set_pressed_binding(
 		func():
 			hide_battle_menu()
 			show_skill_menu(combatant)
@@ -199,23 +206,28 @@ func show_skill_menu(combatant: Combatant) -> void:
 	var first_button: BattleButton = null
 	
 	for skill in skills:
+		assert(skill.description != "", "Missing skill description")
+		
 		var skill_button: BattleButton = BATTLE_BUTTON.instantiate()
 		_v_box_container.add_child(skill_button)
 		
 		skill_button.set_labels(skill.name, "%.1f" % skill.mana_cost)
-		skill_button.set_binding(skill_chosen.emit.bind(skill))
+		skill_button.set_pressed_binding(skill_chosen.emit.bind(skill))
+		skill_button.set_hovered_binding(_update_skill_tooltip.bind(skill))
 		
 		if combatant.current_mana < skill.mana_cost:
 			skill_button.disable_button()
 		
 		if not first_button and not skill_button.is_disabled():
 			first_button = skill_button
+			_label.text = skill.description
 	
 	var back_button: BattleButton = BATTLE_BUTTON.instantiate()
 	_v_box_container.add_child(back_button)
 	
 	back_button.set_labels("Back", "")
-	back_button.set_binding(cancel_skill)
+	back_button.set_pressed_binding(cancel_skill)
+	back_button.set_hovered_binding(_update_skill_tooltip.bind(null))
 	back_button.silence_button()
 	
 	if not first_button:
@@ -227,6 +239,7 @@ func show_skill_menu(combatant: Combatant) -> void:
 		back_button.assign_bottom_neighbor(first_button)
 	
 	_v_box_container.visible = true
+	_label.visible = true
 
 
 func hide_battle_menu() -> void:
@@ -235,15 +248,19 @@ func hide_battle_menu() -> void:
 		_v_box_container.remove_child(button)
 		button.queue_free()
 	_v_box_container.visible = false
+	_label.visible = false
 
 
 func show_targeting_menu(_skill: Skill, _source: Combatant, valid_targets: Array[Combatant]) -> void:
 	menu_state = Menu.TARGETING
 	
 	targets = valid_targets
-	if targets.size() > 0:
+	assert(targets.size() > 0, "No targets")
+	
+	current_target_idx = targets.find(prev_target)
+	if current_target_idx < 0:
 		current_target_idx = 0
-		select_current_target()
+	select_current_target()
 	
 	for target in valid_targets:
 		combatant_node_map[target].enable_click()
@@ -252,7 +269,7 @@ func show_targeting_menu(_skill: Skill, _source: Combatant, valid_targets: Array
 	_v_box_container.add_child(back_button)
 	
 	back_button.set_labels("Back", "")
-	back_button.set_binding(cancel_targeting)
+	back_button.set_pressed_binding(cancel_targeting)
 	back_button.silence_button()
 	
 	_v_box_container.visible = true
@@ -282,6 +299,7 @@ func target_down() -> void:
 
 
 func choose_target() -> void:
+	prev_target = targets[current_target_idx]
 	target_chosen.emit(targets[current_target_idx])
 	AudioManager.play_audio(confirm_sound)
 
@@ -311,3 +329,10 @@ func cancel_skill() -> void:
 	AudioManager.play_audio(decline_sound)
 	hide_battle_menu()
 	show_battle_menu(menu_combatant)
+
+
+func _update_skill_tooltip(skill: Skill) -> void:
+	if not skill:
+		_label.text = ""
+	else:
+		_label.text = skill.description

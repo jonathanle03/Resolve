@@ -16,4 +16,5 @@ name = "Bellow"
 mana_cost = 3.0
 effects = Array[ExtResource("1_w3ftk")]([SubResource("Resource_kfjp7")])
 target_type = 1
+description = "Debuff enemy's attack by 2.0 for 3 turns."
 metadata/_custom_type_script = "uid://dua2xmaf6ki56"
