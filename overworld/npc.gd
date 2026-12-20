@@ -17,6 +17,7 @@ extends StaticBody2D
 @export var dialogue: Array[String]
 @export var heal_player: bool
 @export var encounter: Encounter
+@export var flipped: bool
 
 
 func _ready() -> void:
@@ -24,7 +25,8 @@ func _ready() -> void:
 
 
 func interact(player: Player) -> void:
-	_animated_sprite_2d.flip_h = player.global_position.x < global_position.x
+	flipped = player.global_position.x < global_position.x
+	_animated_sprite_2d.flip_h = flipped
 	
 	await DialogueBox.show_dialogue(dialogue)
 	
@@ -60,6 +62,7 @@ func _update_sprites() -> void:
 		return
 	
 	_animated_sprite_2d.sprite_frames = sprites
+	_animated_sprite_2d.flip_h = flipped
 	
 	if sprites.has_animation("idle"):
 		_animated_sprite_2d.play("idle")
