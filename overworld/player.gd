@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if DialogueBox.is_active or TransitionLayer.is_active:
+	if _is_input_blocked():
 		_animated_sprite_2d.play("idle")
 		return
 	
@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if DialogueBox.is_active or TransitionLayer.is_active:
+	if _is_input_blocked():
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -48,8 +48,12 @@ func _physics_process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and not event.is_echo():
-		if tracked_npc and not DialogueBox.is_active:
+		if tracked_npc and not _is_input_blocked():
 			tracked_npc.interact(self)
+
+
+func _is_input_blocked() -> bool:
+	return DialogueBox.is_active or TransitionLayer.is_active
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

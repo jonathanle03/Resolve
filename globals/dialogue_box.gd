@@ -65,9 +65,11 @@ func show_line(line: String) -> void:
 	_line_tween.tween_method(
 		func(x: int) -> void:
 			_label.visible_characters = x
-			if x % 3 == 0 and _label.text[-1] != " ":
+			if x > 0 and x % 3 == 0 and _label.text[x - 1] != " ":
 				_audio_stream_player.play()
 	, 0, total_chars, duration
 	)
-	await _line_tween.finished
-	_line_finished = true
+	_line_tween.tween_callback(
+		func() -> void:
+			_line_finished = true
+	)

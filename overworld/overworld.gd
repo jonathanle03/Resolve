@@ -16,7 +16,8 @@ func _ready() -> void:
 	
 	if GameState.encounter:
 		if not GameState.encounter.victory_dialogue.is_empty():
-			await TransitionLayer.finished
+			if TransitionLayer.is_active:
+				await TransitionLayer.finished
 			await DialogueBox.show_dialogue(GameState.encounter.victory_dialogue)
 		
 		var next_scene := GameState.encounter.next_scene
