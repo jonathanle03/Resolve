@@ -7,12 +7,15 @@ signal finished
 @onready var _color_rect: ColorRect = %ColorRect
 
 
+const FADE_DURATION := 0.5
+const TRANSITION_DELAY := 0.5
+
+
 var is_active: bool
 
 
 var _shader_mat: ShaderMaterial
-var _fade_out_tween: Tween
-var _fade_in_tween: Tween
+var _fade_tween: Tween
 
 
 func _ready() -> void:
@@ -23,63 +26,42 @@ func _ready() -> void:
 
 
 func load_next_scene_from_file(path: String) -> void:
-	if is_active:
-		return
-	
-	AudioManager.fade_out_music()
-	await _fade_out()
-	
-	get_tree().change_scene_to_file(path)
-	await get_tree().create_timer(0.5).timeout
-	
-	await _fade_in()
+	await _load_next_scene(get_tree().change_scene_to_file.bind(path))
 
 
 func load_next_scene_from_packed(scene: PackedScene) -> void:
+	await _load_next_scene(get_tree().change_scene_to_packed.bind(scene))
+
+
+func _load_next_scene(scene_change_func: Callable) -> void:
 	if is_active:
 		return
 	
-	AudioManager.fade_out_music()
-	await _fade_out()
-	
-	get_tree().change_scene_to_packed(scene)
-	await get_tree().create_timer(0.5).timeout
-	
-	await _fade_in()
-
-
-func _fade_out() -> void:
 	visible = true
 	is_active = true
 	
-	if _fade_out_tween and _fade_out_tween.is_valid():
-		_fade_out_tween.kill()
-	
-	_fade_out_tween = create_tween()
-	_shader_mat.set_shader_parameter("fading_out", true)
-	_shader_mat.set_shader_parameter("progress", 0.0)
-	_fade_out_tween.tween_method(
-		func(x):
-			_shader_mat.set_shader_parameter("progress", x)
-	, 0.0, 1.0, 0.5
-	)
-	await _fade_out_tween.finished
-
-
-func _fade_in() -> void:
-	if _fade_in_tween and _fade_in_tween.is_valid():
-		_fade_in_tween.kill()
-	
-	_fade_in_tween = create_tween()
-	_shader_mat.set_shader_parameter("fading_out", false)
-	_shader_mat.set_shader_parameter("progress", 0.0)
-	_fade_in_tween.tween_method(
-		func(x):
-			_shader_mat.set_shader_parameter("progress", x)
-	, 0.0, 1.0, 0.5
-	)
-	await _fade_in_tween.finished
+	AudioManager.fade_out_music()
+	await _fade(true)
+	var result: Error = scene_change_func.call()
+	assert(result == Error.OK, "Scene change function failed")
+	await get_tree().create_timer(TRANSITION_DELAY).timeout
+	await _fade(false)
 	
 	visible = false
 	is_active = false
 	finished.emit()
+
+
+func _fade(fading_out: bool) -> void:
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	
+	_fade_tween = create_tween()
+	_shader_mat.set_shader_parameter("fading_out", fading_out)
+	_shader_mat.set_shader_parameter("progress", 0.0)
+	_fade_tween.tween_method(
+		func(x):
+			_shader_mat.set_shader_parameter("progress", x)
+	, 0.0, 1.0, FADE_DURATION
+	)
+	await _fade_tween.finished

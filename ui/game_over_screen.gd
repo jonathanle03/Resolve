@@ -35,8 +35,8 @@ func _ready() -> void:
 
 
 func _on_retry_battle_button_pressed() -> void:
-	TransitionLayer.load_next_scene_from_file("uid://dsh8y6ogu1sfl")
+	TransitionLayer.load_next_scene_from_file(GameState.BATTLE_SCENE)
 
 
 func _on_return_to_title_button_pressed() -> void:
-	TransitionLayer.load_next_scene_from_file("uid://dix75hobg1j0r")
+	TransitionLayer.load_next_scene_from_file(GameState.TITLE_SCENE)

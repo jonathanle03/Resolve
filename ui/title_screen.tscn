@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://cqjyf4b51ppha" path="res://ui/title_screen.gd" id="1_fgkus"]
 [ext_resource type="AudioStream" uid="uid://dpb7k2g4swg2f" path="res://assets/music/22 - The Final of The Fantasy.wav" id="3_qer0c"]
 [ext_resource type="Script" uid="uid://daibtl13t2gsx" path="res://sounds/sound_button.gd" id="4_dk6f0"]
-[ext_resource type="Texture2D" uid="uid://datqms84vxfno" path="res://assets/ui/title_background_bright.png" id="4_l1ku3"]
+[ext_resource type="PackedScene" uid="uid://b3gfcn05n4r8w" path="res://ui/scrolling_background.tscn" id="4_l1ku3"]
+[ext_resource type="Texture2D" uid="uid://datqms84vxfno" path="res://assets/ui/title_background_bright.png" id="5_6qcwj"]
 
 [node name="TitleScreen" type="Control" unique_id=690761490]
 layout_mode = 3
@@ -17,26 +18,9 @@ theme = ExtResource("1_bor1v")
 script = ExtResource("1_fgkus")
 title_music = ExtResource("3_qer0c")
 
-[node name="Background" type="Control" parent="." unique_id=651690498]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Background1" type="TextureRect" parent="Background" unique_id=497035487]
-layout_mode = 0
-offset_right = 2476.2856
-offset_bottom = 648.0
-texture = ExtResource("4_l1ku3")
-expand_mode = 1
-
-[node name="Background2" type="TextureRect" parent="Background" unique_id=384229594]
-layout_mode = 0
-offset_left = 2476.0
-offset_right = 4952.2856
-offset_bottom = 648.0
-texture = ExtResource("4_l1ku3")
-expand_mode = 1
+[node name="ScrollingBackground" parent="." unique_id=380517662 instance=ExtResource("4_l1ku3")]
+layout_mode = 1
+background = ExtResource("5_6qcwj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=932829986]
 layout_mode = 1

@@ -16,9 +16,14 @@ signal target_node_hovered()
 @onready var _cursor: Sprite2D = %Cursor
 
 
+const THEME: Theme = preload("uid://c3ax2ll31krft")
+
+
 var initializing := true
 var flash_tween: Tween
 var cursor_tween: Tween
+var health_tween: Tween
+var mana_tween: Tween
 
 var max_health: float:
 	set(amount):
@@ -31,7 +36,9 @@ var current_health: float:
 		if initializing:
 			_health_bar.value = amount
 		else:
-			var health_tween := create_tween()
+			if health_tween and health_tween.is_running():
+				health_tween.kill()
+			health_tween = create_tween()
 			health_tween.set_ease(Tween.EASE_OUT)
 			health_tween.set_trans(Tween.TRANS_QUART)
 			health_tween.tween_property(_health_bar, "value", amount, 0.5)
@@ -47,7 +54,11 @@ var current_mana: float:
 		if initializing:
 			_mana_bar.value = amount
 		else:
-			var mana_tween := create_tween()
+			if mana_tween and mana_tween.is_running():
+				mana_tween.kill()
+			mana_tween = create_tween()
+			mana_tween.set_ease(Tween.EASE_OUT)
+			mana_tween.set_trans(Tween.TRANS_QUART)
 			mana_tween.tween_property(_mana_bar, "value", amount, 0.5)
 		_set_mana_label()
 
@@ -69,16 +80,8 @@ func initialize_bars(max_hp: float, curr_hp: float, max_mp: float, curr_mp: floa
 	initializing = false
 
 
-func set_max_health(amount: float) -> void:
-	max_health = amount
-
-
 func set_health(amount: float) -> void:
 	current_health = amount
-
-
-func set_max_mana(amount: float) -> void:
-	max_mana = amount
 
 
 func set_mana(amount: float) -> void:
@@ -131,7 +134,7 @@ func applied_status_animation(color: Color) -> void:
 func create_floating_text(text: String, color: Color, motion: BattleView.Motion) -> void:
 	var label := Label.new()
 	add_child(label)	
-	label.theme = load("uid://c3ax2ll31krft")
+	label.theme = THEME
 	label.text = text
 	label.position = Vector2(-70.0 if _animated_sprite_2d.flip_h else 50.0, 0)
 	label.modulate = color

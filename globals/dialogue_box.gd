@@ -8,7 +8,7 @@ signal line_advanced
 @onready var _audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
 
-const WORDS_PER_SECOND := 30.0
+const CHARS_PER_SECOND := 30.0
 
 
 var is_active := false
@@ -56,7 +56,7 @@ func show_line(line: String) -> void:
 	_label.text = line
 	_line_finished = false
 	var total_chars := _label.get_total_character_count()
-	var duration := total_chars / WORDS_PER_SECOND
+	var duration := total_chars / CHARS_PER_SECOND
 	
 	if _line_tween and _line_tween.is_valid():
 		_line_tween.kill()

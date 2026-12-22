@@ -68,14 +68,14 @@ func advance() -> void:
 					state = BattleStates.SELECT_ACTION
 					break
 				elif not is_player_turn:
-					var valid_targets := _get_targets(chosen_skill, current_combatant, enemy_team, ally_team)
+					var valid_targets := _get_targets(chosen_skill, current_combatant, ally_team)
 					if chosen_skill.target_type == Skill.TargetType.SELF:
 						chosen_targets = valid_targets
 					elif chosen_skill.target_type == Skill.TargetType.ENEMY:
 						chosen_targets = [valid_targets.pick_random()]
 				elif chosen_targets.is_empty():
-					var valid_targets := _get_targets(chosen_skill, current_combatant, ally_team, enemy_team)
-					_battle_view.show_targeting_menu(chosen_skill, current_combatant, valid_targets)
+					var valid_targets := _get_targets(chosen_skill, current_combatant, enemy_team)
+					_battle_view.show_targeting_menu(valid_targets)
 					break
 				
 				actions = _create_actions(chosen_skill, current_combatant, chosen_targets)
@@ -94,7 +94,7 @@ func advance() -> void:
 				pass
 			
 			BattleStates.DEFEAT:
-				TransitionLayer.load_next_scene_from_file("uid://chn2oyk85qt5m")
+				TransitionLayer.load_next_scene_from_file(GameState.GAME_OVER_SCENE)
 				break
 		
 		if state in BLOCKING_STATES:
@@ -149,10 +149,8 @@ func _present_and_check_battle_outcome(results: Array[Result], next_state: Battl
 	await _present(results)
 	
 	if _is_team_dead(ally_team):
-		print("Game Over!")
 		return BattleStates.DEFEAT
 	elif _is_team_dead(enemy_team):
-		print("Victory!")
 		_battle_view.show_victory_screen()
 		AudioManager.play_music(victory_music)
 		return BattleStates.VICTORY
@@ -212,15 +210,15 @@ func _set_next_combatant() -> void:
 
 
 # Update when different skill types exist
-func _get_targets(skill: Skill, source: Combatant, _allies: Array[Combatant], enemies: Array[Combatant]) -> Array[Combatant]:
+func _get_targets(skill: Skill, source: Combatant, opponents: Array[Combatant]) -> Array[Combatant]:
 	var valid_targets: Array[Combatant]
 	match skill.target_type:
 		Skill.TargetType.SELF:
 			valid_targets = [source]
 		Skill.TargetType.ENEMY:
-			for enemy in enemies:
-				if not enemy.is_dead:
-					valid_targets.append(enemy)
+			for opponent in opponents:
+				if not opponent.is_dead:
+					valid_targets.append(opponent)
 		_:
 			push_error("Invalid target type")
 	return valid_targets
@@ -257,4 +255,4 @@ func _on_continue_to_overworld() -> void:
 		party_member.current_health = party_member_map[party_member].current_health
 		party_member.current_mana = party_member_map[party_member].current_mana
 	GameState.returning_from_battle = true
-	TransitionLayer.load_next_scene_from_file("uid://br1ry85r6s0ql")
+	TransitionLayer.load_next_scene_from_file(GameState.OVERWORLD_SCENE)

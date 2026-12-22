@@ -4,10 +4,21 @@ extends Node
 @onready var music_player: AudioStreamPlayer = %MusicPlayer
 
 
+const ENCOUNTER_SOUND := preload("uid://b6yjjxidrptkx")
+const HEAL_SOUND := preload("uid://clqypikrikl71")
+const CONFIRM_SOUND := preload("uid://cfbrk0oqgn1t3")
+const HOVER_SOUND := preload("uid://cdf0ekb1us784")
+const DECLINE_SOUND := preload("uid://bs8vnji6andob")
+
+
+
 var _fade_out_tween: Tween
 
 
 func play_audio(sound: SoundDef) -> void:
+	assert(sound != null, "SoundDef is missing")
+	assert(sound.stream != null, "SoundDef is missing its audio")
+	
 	var audio_player := AudioStreamPlayer.new()
 	audio_player.stream = sound.stream
 	audio_player.volume_db = sound.volume_db
@@ -28,11 +39,6 @@ func play_music(stream: AudioStream) -> void:
 	music_player.stream = stream
 	music_player.volume_db = -18.0
 	music_player.play()
-
-
-# Not used right now, might be useful later
-func stop_music() -> void:
-	music_player.stop()
 
 
 func fade_out_music() -> void:

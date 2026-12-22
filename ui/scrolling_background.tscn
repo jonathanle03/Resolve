@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3gfcn05n4r8w"]
+
+[ext_resource type="Script" uid="uid://dw5u2lqe7p80r" path="res://ui/scrolling_background.gd" id="1_h8kpq"]
+
+[node name="ScrollingBackground" type="Control" unique_id=380517662]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h8kpq")
+scroll_duration = 15.0
+
+[node name="Background1" type="TextureRect" parent="." unique_id=2065779238]
+unique_name_in_owner = true
+layout_mode = 0
+expand_mode = 1
+
+[node name="Background2" type="TextureRect" parent="." unique_id=873558903]
+unique_name_in_owner = true
+layout_mode = 0
+expand_mode = 1

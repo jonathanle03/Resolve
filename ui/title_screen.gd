@@ -2,7 +2,6 @@ extends Control
 
 
 @onready var _play_button: SoundButton = %PlayButton
-@onready var _background: Control = %Background
 
 
 @export var title_music: AudioStream
@@ -11,14 +10,7 @@ extends Control
 func _ready() -> void:
 	_play_button.pressed.connect(_on_play_button_pressed)
 	_play_button.focus_silently()
-	
 	AudioManager.play_music(title_music)
-	
-	while (true):
-		_background.position = Vector2.ZERO
-		var tween := create_tween()
-		tween.tween_property(_background, "position:x", -2476.0, 15.0)
-		await tween.finished
 
 
 func _on_play_button_pressed() -> void:

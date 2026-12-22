@@ -21,7 +21,6 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	
 	threshold = randf_range(MIN_DISTANCE, MAX_DISTANCE)
-	print(threshold)
 
 
 func _physics_process(delta: float) -> void:

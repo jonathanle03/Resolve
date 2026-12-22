@@ -14,10 +14,11 @@ func _ready() -> void:
 		_player.global_position = GameState.overworld_position
 		GameState.returning_from_battle = false
 	
+	if TransitionLayer.is_active:
+		await TransitionLayer.finished
+	
 	if GameState.encounter:
 		if not GameState.encounter.victory_dialogue.is_empty():
-			if TransitionLayer.is_active:
-				await TransitionLayer.finished
 			await DialogueBox.show_dialogue(GameState.encounter.victory_dialogue)
 		
 		var next_scene := GameState.encounter.next_scene

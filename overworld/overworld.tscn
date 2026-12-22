@@ -971,6 +971,7 @@ autoplay = "default"
 frame_progress = 0.3222948
 
 [node name="NPCs" type="Node2D" parent="." unique_id=692863420]
+y_sort_enabled = true
 
 [node name="BossNPC" parent="NPCs" unique_id=105354870 instance=ExtResource("3_u2ss0")]
 position = Vector2(5568, -288)

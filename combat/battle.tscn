@@ -11,9 +11,6 @@
 [ext_resource type="Resource" uid="uid://b7qjidtuk5xe2" path="res://sounds/sfx/buff.tres" id="7_k1dab"]
 [ext_resource type="Resource" uid="uid://dk48suso44ohu" path="res://sounds/sfx/debuff.tres" id="8_hpqs5"]
 [ext_resource type="Resource" uid="uid://kmshe88ikr10" path="res://sounds/sfx/death.tres" id="9_4tleg"]
-[ext_resource type="Resource" uid="uid://cfbrk0oqgn1t3" path="res://sounds/sfx/button_confirm.tres" id="10_k1dab"]
-[ext_resource type="Resource" uid="uid://cdf0ekb1us784" path="res://sounds/sfx/button_hover.tres" id="11_hpqs5"]
-[ext_resource type="Resource" uid="uid://bs8vnji6andob" path="res://sounds/sfx/button_decline.tres" id="12_hpqs5"]
 [ext_resource type="Texture2D" uid="uid://cp3v3n72yopim" path="res://assets/ui/ribbon_teal_nine_patch.png" id="14_4tleg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tjrsf"]
@@ -90,9 +87,6 @@ heal_sound = ExtResource("6_q7noq")
 buff_sound = ExtResource("7_k1dab")
 debuff_sound = ExtResource("8_hpqs5")
 death_sound = ExtResource("9_4tleg")
-confirm_sound = ExtResource("10_k1dab")
-hover_sound = ExtResource("11_hpqs5")
-decline_sound = ExtResource("12_hpqs5")
 
 [node name="Enemy1Marker" type="Marker2D" parent="BattleView" unique_id=629101020]
 unique_name_in_owner = true
@@ -131,13 +125,13 @@ follow_focus = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BattleView/CanvasLayer/ScrollContainer" unique_id=417526273]
+[node name="MenuContainer" type="VBoxContainer" parent="BattleView/CanvasLayer/ScrollContainer" unique_id=417526273]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="BattleView/CanvasLayer" unique_id=295659222]
+[node name="SkillDescriptionLabel" type="Label" parent="BattleView/CanvasLayer" unique_id=295659222]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(188, 0)
