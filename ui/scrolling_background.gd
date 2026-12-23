@@ -15,14 +15,14 @@ func _ready() -> void:
 	# Fit background texture to screen
 	var displayed_width := background.get_size().x * size.y / background.get_size().y
 	var rounded_width := floorf(displayed_width)
-	
+
 	_background_1.texture = background
 	_background_2.texture = background
 	_background_1.size = Vector2(displayed_width, size.y)
 	_background_2.size = Vector2(displayed_width, size.y)
 	_background_1.position = Vector2.ZERO
 	_background_2.position = Vector2(rounded_width, 0.0)
-	
+
 	var background_tween := create_tween()
 	background_tween.tween_callback(
 		func() -> void:

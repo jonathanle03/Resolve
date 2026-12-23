@@ -2,7 +2,10 @@ class_name Skill
 extends Resource
 
 
-enum TargetType { SELF, ENEMY }
+enum TargetType {
+	SELF,
+	ENEMY
+}
 
 
 @export var name: String

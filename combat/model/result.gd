@@ -2,7 +2,14 @@ class_name Result
 extends RefCounted
 
 
-enum ResultKind { NONE, DAMAGE, HEAL, STATUS_APPLIED, DEATH, MANA_CHANGED }
+enum ResultKind {
+	NONE,
+	DAMAGE,
+	HEAL,
+	STATUS_APPLIED,
+	DEATH,
+	MANA_CHANGED
+}
 
 
 var source: Combatant

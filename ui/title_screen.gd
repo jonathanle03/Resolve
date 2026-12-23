@@ -1,10 +1,10 @@
 extends Control
 
 
-@onready var _play_button: SoundButton = %PlayButton
-
-
 @export var title_music: AudioStream
+
+
+@onready var _play_button: SoundButton = %PlayButton
 
 
 func _ready() -> void:

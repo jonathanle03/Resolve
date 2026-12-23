@@ -2,8 +2,8 @@ class_name SoundButton
 extends Button
 
 
-var silent_grab := false
-var silent_press := false
+var _silent_grab := false
+var _silent_press := false
 
 
 func _ready() -> void:
@@ -13,25 +13,25 @@ func _ready() -> void:
 
 
 func silence_press() -> void:
-	silent_press = true
+	_silent_press = true
 
 
 func focus_silently() -> void:
-	silent_grab = true
+	_silent_grab = true
 	grab_focus.call_deferred()
 	await get_tree().process_frame
-	silent_grab = false
+	_silent_grab = false
 
 
 func _on_button_pressed() -> void:
-	if silent_press:
+	if _silent_press:
 		return
-	
+
 	AudioManager.play_audio(AudioManager.CONFIRM_SOUND)
 
 
 func _on_button_mouse_entered() -> void:
-	if silent_grab:
+	if _silent_grab:
 		return
-	
+
 	AudioManager.play_audio(AudioManager.HOVER_SOUND)

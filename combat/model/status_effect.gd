@@ -2,7 +2,11 @@ class_name StatusEffect
 extends Resource
 
 
-enum Category { NEUTRAL, BUFF, DEBUFF }
+enum Category {
+	NEUTRAL,
+	BUFF,
+	DEBUFF
+}
 
 
 @export var name: String
