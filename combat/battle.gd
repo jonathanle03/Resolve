@@ -1,6 +1,26 @@
 extends Node2D
 
 
+## Coordinates combat resolution and presentation via a state machine.[br][br]
+##
+## _advance traverses through states until it requires player input such as selecting
+## an action or target, or on battle victory or defeat. VICTORY is a blocking state
+## because the while true loop would never end and the game would freeze. _advance
+## is reentered when the _on_skill_chosen, _on_target_chosen, and _on_cancel view
+## signal handlers call it again.[br][br]
+##
+## Both PRESENT_TURN_START and PRESENT set the state to DEFEAT if the entire player
+## team is dead and VICTORY if the entire enemy team is dead. If neither team is dead,
+## PRESENT sets the state to RESOLVE_TURN_START. If neither team is dead, PRESENT_TURN_START
+## sets the state to RESOLVE_TURN_START if the current combatant is killed and SELECT_ACTION
+## if the current combatant is alive. If both teams are dead, the PRESENT states will
+## prioritize setting the state to DEFEAT.[br][br]
+##
+## Combatants are built based on PartyMember and CombatantDef data located inside
+## GameState. Current health and mana are only written back on victory, so retrying
+## a battle uses the same health and mana as when the player initially entered combat.
+
+
 enum BattleStates {
 	START,
 	RESOLVE_TURN_START,
@@ -73,10 +93,7 @@ func _advance() -> void:
 				_state = BattleStates.SELECT_TARGET
 
 			BattleStates.SELECT_TARGET:
-				if not _chosen_skill:
-					_state = BattleStates.SELECT_ACTION
-					break
-				elif not _is_player_turn:
+				if not _is_player_turn:
 					var valid_targets := _get_targets(_chosen_skill, _current_combatant,
 							_ally_team)
 					if _chosen_skill.target_type == Skill.TargetType.SELF:

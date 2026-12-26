@@ -3,6 +3,9 @@ extends Effect
 
 
 @export var stat: Combatant.Stat = Combatant.Stat.ATTACK
+## Adds the amount to the given stat. It is not undone automatically, so an opposite
+## version with a negative amount should be created and added to a status effect's
+## on_remove_effects array.
 @export var amount: float = 0.0
 
 

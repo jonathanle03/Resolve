@@ -5,7 +5,6 @@ extends RefCounted
 static func resolve_turn_start(combatant: Combatant) -> Array[Result]:
 	var results: Array[Result] = []
 
-	# On Turn Start
 	for status in combatant.status_effects:
 		results.append_array(status.on_turn_start(combatant))
 
@@ -14,7 +13,19 @@ static func resolve_turn_start(combatant: Combatant) -> Array[Result]:
 
 	return results
 
-
+## Calculates and executes the results of a given array of actions.[br][br]
+##
+## For each action, removes the mana required to use said action, applies effects
+## of said action to each target, checks if a target is killed, activates on turn
+## end status effects, ticks down the duration of the current combatant's status effects
+## (unless they have a negative duration, which doesn't expire), removes expired status
+## effects, and checks if the current combatant is killed.[br][br]
+##
+## The mana removal, health changes, and status effect updates occur immediately.
+## The results are later displayed in order, so the ordering matters. A target only
+## gets a death result if it was alive before the action and are created once on the
+## killing blow. Self applied status effects always tick down on the same turn, so
+## a self applied 3 turn buff really only lasts for 2 turns after.
 static func resolve(actions: Array[Action]) -> Array[Result]:
 	var results: Array[Result] = []
 

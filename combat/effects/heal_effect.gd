@@ -2,7 +2,10 @@ class_name HealEffect
 extends Effect
 
 
+## The flat amount of healing done by the effect.
 @export var amount: float = 0.0
+## Determines how much the source's attack is accounted for in the heal effect.
+## Heal = amount + ratio x source's attack.
 @export var ratio: float = 0.0
 
 
